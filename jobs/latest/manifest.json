@@ -3,23 +3,23 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:East Coast Thanksgiving Storm: Rain, Wind, Travel Chaos (Part 2/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:East Coast Thanksgiving Storm: Rain, Wind, Travel Chaos (Part 3/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "East Coast Thanksgiving Storm: Rain, Wind, Travel Chaos (Part 2/3)",
+    "topic": "East Coast Thanksgiving Storm: Rain, Wind, Travel Chaos (Part 3/3)",
     "theme": "Trending Science, Space & Untold Stories",
     "art_style": "comic_book",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Alex Storm",
-    "archetype": "storm chaser host",
-    "primary_hex": "#1E3A8A",
-    "accent_hex": "#F97316",
-    "skin_hex": "#F2C6A0",
-    "aura_hex": "#38BDF8",
+    "name": "Mara Stormwatch",
+    "archetype": "meteorological analyst",
+    "primary_hex": "#1E90FF",
+    "accent_hex": "#FFD700",
+    "skin_hex": "#F5F5DC",
+    "aura_hex": "#8A2BE2",
     "visual_world": "space"
   },
   "council_models_used": [
@@ -30,14 +30,14 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "During the East Coast Thanksgiving storm, massive extratropical weather systems collided, unleashing unprecedented hurricane-force gusts across twenty-two states. Winds peaked at staggering speeds in the highlands, snapping power lines and plunging hundreds of thousands into total darkness. Heavy rainfall saturated the",
-    "ending_line": "What will meteorologists call this rare, record-setting storm? Find out in Part Three.",
+    "recap": "As the East Coast Thanksgiving storm finally cleared, meteorologists discovered a bizarre atmospheric anomaly left behind. What do you think caused it? Giant parade helium balloons drifted miles off course, landing in deep rural forests far from city streets. How would you react if you found one? Upper-level wind shear",
+    "ending_line": "What is the strangest weather anomaly you have ever witnessed during a major holiday storm?",
     "visual_prompts": [
-      "comic book illustration of massive swirling dark storm clouds descending over a coastal mountain ran",
-      "comic book panel of icy blue gale winds violently clashing with warm orange atmospheric currents abo",
-      "comic book illustration of torrential rain over eastern slopes and blizzard-like snow over western r",
-      "comic book illustration of a weather scientist studying a glowing circular radar screen mapping an i",
-      "comic book illustration of grounded passenger airplanes parked on a drenched airport runway buffeted"
+      "comic book graphic novel illustration of a giant helium balloon tangled in bare autumn tree branches",
+      "comic book illustration of a massive colorful cartoon parade balloon deflating silently in a dense d",
+      "comic book panel of glowing neon atmospheric pressure lines twisting unpredictably across a nocturna",
+      "comic book illustration of frightened flocks of migratory waterfowl struggling against fierce sidewa",
+      "comic book illustration of a lone silhouette looking out a fogged window at a glowing golden sunrise"
     ],
     "used_media_urls": []
   },
@@ -47,14 +47,14 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 43.94,
-      "duration_sec": 43.94,
-      "mp4_path": "jobs/latest/out/story_east_coast_thanksgiving_202611280432.mp4",
+      "end_sec": 48.87,
+      "duration_sec": 48.87,
+      "mp4_path": "jobs/latest/out/story_east_coast_thanksgiving_202611290432.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "East Coast Thanksgiving Storm: Rain, Wind Chaos | Part 2/3 #Shorts",
-      "ig_caption": "East Coast Thanksgiving Storm Part 2—watch the chaos unfold. #StormScience #ThanksgivingStorm #EastCoastStorm #ThanksgivingChaos #TravelDisruption",
-      "hook_overlay": "STORM CHAOS UNLEASHED!",
+      "yt_title": "East Coast Thanksgiving Storm | Part 3/3 #Shorts",
+      "ig_caption": "Part 3 of our East Coast Thanksgiving Storm series: from bizarre helium balloons to reverse bird flight. What strange weather anomaly have you witnessed? #StormScience #EastCoastStorm #ThanksgivingStorm #WeatherAnomaly #JetStreamShift",
+      "hook_overlay": "STORM SECRETS REVEALED!",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
@@ -63,15 +63,7 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:East Coast Thanksgiving Storm: Rain, Wind, Travel Chaos (Part 2/3)",
-      "published_platforms": {
-        "youtube": "AUSdwci47w8"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "AUSdwci47w8"
-      }
+      "source_url": "motion_story:East Coast Thanksgiving Storm: Rain, Wind, Travel Chaos (Part 3/3)"
     }
   ],
   "red_team_audit": {
@@ -80,13 +72,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1795840404,
-  "published_at": 1795840405,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "AUSdwci47w8"
-    }
-  ]
+  }
 }
