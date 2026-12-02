@@ -3,23 +3,23 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Gold Prices Soar: What It Means for You (Part 2/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:Gold Prices Soar: What It Means for You (Part 3/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "Gold Prices Soar: What It Means for You (Part 2/3)",
+    "topic": "Gold Prices Soar: What It Means for You (Part 3/3)",
     "theme": "Trending Science, Space & Untold Stories",
     "art_style": "dark_cinematic",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "The Gold Analyst",
-    "archetype": "mysterious financial guide",
-    "primary_hex": "#0B0B0F",
-    "accent_hex": "#D4AF37",
-    "skin_hex": "#C68642",
-    "aura_hex": "#F5C542",
+    "name": "Gold Prices Soar: What I",
+    "archetype": "hero",
+    "primary_hex": "#3B3DC8",
+    "accent_hex": "#59F550",
+    "skin_hex": "#6E4628",
+    "aura_hex": "#37CDF8",
     "visual_world": "space"
   },
   "council_models_used": [
@@ -30,16 +30,18 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Beyond standard bullion, surging gold prices are driven by complex futures contracts and speculative derivatives. How do these hidden mechanics shape the market? Investors use these instruments to diversify risk and hedge against unpredictable volatility. Are you leveraging them in your own strategy? The deep interconn",
-    "ending_line": "How do these invisible market forces ultimately reshape your personal portfolio? Follow for the Part Three finale—what’s your next move?",
+    "recap": "Surging gold prices force everyday portfolios to confront the fragile boundary between paper promises and physical wealth. What does that mean for you? Because gold markets endure sudden speculation and volatility, holding bullion carries unseen liquidity risks during downturns. Are you prepared for that risk? When phy",
+    "ending_line": "As the precious metal race accelerates, does owning physical gold secure your future, or invite volatility? What's your move?",
     "visual_prompts": [
-      "dark moody cinematic photography of heavy industrial vault mechanisms and intricate brass gears turn",
-      "dark cinematic photography of intricate glass analytical prisms refracting sharp amber light across ",
-      "dark moody cinematic photography of raw unrefined metallic ore deposits glowing under a faint overhe",
-      "dark cinematic photography of dense smoke curling gracefully around towering pillars of polished bla",
-      "dark moody cinematic photography of a solitary metallic vault door standing slightly ajar in deep gl"
+      "Dark moody cinematic photography of an antique brass balance scale resting upon a weathered dark sla",
+      "Dark cinematic photography of shattered tempered glass fragments scattered across a polished black o",
+      "Dark moody cinematic photography of rows of open empty metal safe deposit boxes inside an eerie subt",
+      "Dark cinematic photography of intricate microchip circuitry reflecting deep amber and platinum tones",
+      "Dark moody cinematic photography of a single heavy glass hourglass with golden sand trickling throug"
     ],
-    "used_media_urls": []
+    "used_media_urls": [
+      "https://pixabay.com/get/gcc7e706b0fb9011d4107c1836473f251240b45e721bf76fdfb2740ef376726aa9d42b3bf681bdf43d3f78de808ebebbda583b6e8e2bc81f0d1e0e381844355a8_1280.jpg"
+    ]
   },
   "clips": [
     {
@@ -47,14 +49,14 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 51.25,
-      "duration_sec": 51.25,
-      "mp4_path": "jobs/latest/out/story_gold_prices_soar_what_it_202612010540.mp4",
+      "end_sec": 52.58,
+      "duration_sec": 52.58,
+      "mp4_path": "jobs/latest/out/story_gold_prices_soar_what_it_202612020542.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "Gold Prices Soar: What It Means for You (Part 2/3) #Shorts",
-      "ig_caption": "💰 Gold’s price is climbing faster than ever—futures, derivatives, and global metal links are driving the surge. In this episode we break down how these hidden forces can shake up your portfolio and what you can do to stay ahead. Drop a comment with your biggest question about gold investing! #GoldInvesting #Finance #MarketInsights #GoldFutures #BullionHedging #MetalsTrading",
-      "hook_overlay": "GOLD’S PRICE SURGE: WHAT DOES IT...",
+      "yt_title": "Gold Prices Surge: What It Means | Part 3/3 #Shorts",
+      "ig_caption": "Gold prices are hitting new highs—discover how this shift could reshape your financial future.",
+      "hook_overlay": "GOLD'S NEW SURGE—WHAT'S AT STAKE?",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
@@ -63,15 +65,7 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Gold Prices Soar: What It Means for You (Part 2/3)",
-      "published_platforms": {
-        "youtube": "x_aVy8_xfZY"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "x_aVy8_xfZY"
-      }
+      "source_url": "motion_story:Gold Prices Soar: What It Means for You (Part 3/3)"
     }
   ],
   "red_team_audit": {
@@ -80,13 +74,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796103682,
-  "published_at": 1796103684,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "x_aVy8_xfZY"
-    }
-  ]
+  }
 }
