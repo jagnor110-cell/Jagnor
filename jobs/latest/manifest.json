@@ -3,23 +3,23 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Gold Prices Soar: What It Means for You (Part 3/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 1/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "Gold Prices Soar: What It Means for You (Part 3/3)",
+    "topic": "Nikon Z70 Camera: Future of Photography (Part 1/3)",
     "theme": "Trending Science, Space & Untold Stories",
-    "art_style": "dark_cinematic",
+    "art_style": "3d_pixar",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Gold Prices Soar: What I",
-    "archetype": "hero",
-    "primary_hex": "#3B3DC8",
-    "accent_hex": "#59F550",
-    "skin_hex": "#6E4628",
-    "aura_hex": "#37CDF8",
+    "name": "Alex Mercer",
+    "archetype": "visionary tech host",
+    "primary_hex": "#1E3A8A",
+    "accent_hex": "#F59E0B",
+    "skin_hex": "#E3BFA0",
+    "aura_hex": "#7C3AED",
     "visual_world": "space"
   },
   "council_models_used": [
@@ -30,18 +30,16 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Surging gold prices force everyday portfolios to confront the fragile boundary between paper promises and physical wealth. What does that mean for you? Because gold markets endure sudden speculation and volatility, holding bullion carries unseen liquidity risks during downturns. Are you prepared for that risk? When phy",
-    "ending_line": "As the precious metal race accelerates, does owning physical gold secure your future, or invite volatility? What's your move?",
+    "recap": "Meet the Nikon Z70 camera, a bold leap forward in professional digital photography and optical design. Engineers reimagined mirrorless design, cutting bulk for handheld agility and speed. The core discovery lies in an advanced sensor architecture that captures unprecedented low-light detail instantly.",
+    "ending_line": "How does this sensor change low-light performance forever? Follow for Part 2 tomorrow to see. What low-light shots would you capture with this tech?",
     "visual_prompts": [
-      "Dark moody cinematic photography of an antique brass balance scale resting upon a weathered dark sla",
-      "Dark cinematic photography of shattered tempered glass fragments scattered across a polished black o",
-      "Dark moody cinematic photography of rows of open empty metal safe deposit boxes inside an eerie subt",
-      "Dark cinematic photography of intricate microchip circuitry reflecting deep amber and platinum tones",
-      "Dark moody cinematic photography of a single heavy glass hourglass with golden sand trickling throug"
+      "Stylized 3D animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
+      "Stylized 3D animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
+      "Stylized 3D animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
+      "Stylized 3D animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
+      "Stylized 3D animated film still, Pixar lighting quality, expressive cinematic render, global illumin"
     ],
-    "used_media_urls": [
-      "https://pixabay.com/get/gcc7e706b0fb9011d4107c1836473f251240b45e721bf76fdfb2740ef376726aa9d42b3bf681bdf43d3f78de808ebebbda583b6e8e2bc81f0d1e0e381844355a8_1280.jpg"
-    ]
+    "used_media_urls": []
   },
   "clips": [
     {
@@ -49,14 +47,14 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 52.58,
-      "duration_sec": 52.58,
-      "mp4_path": "jobs/latest/out/story_gold_prices_soar_what_it_202612020542.mp4",
+      "end_sec": 41.26,
+      "duration_sec": 41.26,
+      "mp4_path": "jobs/latest/out/story_nikon_z70_camera_future_202612030549.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "Gold Prices Surge: What It Means | Part 3/3 #Shorts",
-      "ig_caption": "Gold prices are hitting new highs—discover how this shift could reshape your financial future.",
-      "hook_overlay": "GOLD'S NEW SURGE—WHAT'S AT STAKE?",
+      "yt_title": "Nikon Z70 Camera: Future of Photography (Part 1/3) #Shorts",
+      "ig_caption": "Discover the future of handheld photography with the Nikon Z70. #NikonZ70 #FutureOfPhotography #MirrorlessRevolution #LowLightMastery #CameraTech",
+      "hook_overlay": "REVOLUTIONIZING HANDHELD PHOTOGRAPHY",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
@@ -65,15 +63,7 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Gold Prices Soar: What It Means for You (Part 3/3)",
-      "published_platforms": {
-        "youtube": "Bai_uU59hcQ"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "Bai_uU59hcQ"
-      }
+      "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 1/3)"
     }
   ],
   "red_team_audit": {
@@ -82,13 +72,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796190257,
-  "published_at": 1796190259,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "Bai_uU59hcQ"
-    }
-  ]
+  }
 }
