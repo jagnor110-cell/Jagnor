@@ -3,23 +3,23 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 2/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 3/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "Nikon Z70 Camera: Future of Photography (Part 2/3)",
+    "topic": "Nikon Z70 Camera: Future of Photography (Part 3/3)",
     "theme": "Trending Science, Space & Untold Stories",
     "art_style": "3d_pixar",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Lumen",
-    "archetype": "curious tech guide",
-    "primary_hex": "#1E3A5F",
-    "accent_hex": "#00E5CC",
-    "skin_hex": "#F2C79A",
-    "aura_hex": "#FFD27F",
+    "name": "Host",
+    "archetype": "visionary photographer",
+    "primary_hex": "#1A1A2E",
+    "accent_hex": "#E94560",
+    "skin_hex": "#F2E8CF",
+    "aura_hex": "#00D4FF",
     "visual_world": "space"
   },
   "council_models_used": [
@@ -30,8 +30,8 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Deep inside the Nikon Z70, hidden mechanics orchestrate light with astonishing sub-millimeter precision. How do these tiny gears keep every shot flawless? Consider the massive wide Z-mount throat, engineered to capture pristine optical clarity. What makes this mount a game-changer for astrophotographers? Behind the sce",
-    "ending_line": "How do these invisible innovations transform everyday shooting? Will you be ready for the grand finale tomorrow?",
+    "recap": "Beyond the engineering marvels of the Nikon Z70 camera lies an unsolved photographic mystery waiting to unfold. What happens when automated optical precision begins capturing dimensions of light the human eye cannot perceive? Some theorists argue that future imaging technology might record momentary temporal shifts rat",
+    "ending_line": "Will this unprecedented evolution redefine art forever, or will unseen limits push back? Drop your theory below!",
     "visual_prompts": [
       "Stylized 3d animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
       "Stylized 3d animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
@@ -47,14 +47,14 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 43.96,
-      "duration_sec": 43.96,
-      "mp4_path": "jobs/latest/out/story_nikon_z70_camera_future_202612040449.mp4",
+      "end_sec": 40.92,
+      "duration_sec": 40.92,
+      "mp4_path": "jobs/latest/out/story_nikon_z70_camera_future_202612050436.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "Nikon Z70 Camera: Future of Photography | Part 2/3 #Shorts",
-      "ig_caption": "Explore the hidden world of Nikon Z70 - the future of photography is here. #NikonZ70 #FutureOfPhotography #TechUnveiled #NikonZ70Secrets #CameraTeardown #PhotographyTech",
-      "hook_overlay": "UNVEILING THE UNSEEN TECH INSIDE...",
+      "yt_title": "Nikon Z70: Future of Photography ! | Part 3/3 #Shorts",
+      "ig_caption": "Explore the next frontier of imaging with the Nikon Z70. What will the future hold? #NikonZ70 #FutureOfPhotography #SpaceScience #MirrorlessPhotography #CameraTech #PhotoInnovation",
+      "hook_overlay": "🔭 UNLOCK THE FUTURE OF PHOTOGRAPHY",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
@@ -63,15 +63,7 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 2/3)",
-      "published_platforms": {
-        "youtube": "mKSdSvhLmdM"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "mKSdSvhLmdM"
-      }
+      "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 3/3)"
     }
   ],
   "red_team_audit": {
@@ -80,13 +72,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796359841,
-  "published_at": 1796359842,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "mKSdSvhLmdM"
-    }
-  ]
+  }
 }
