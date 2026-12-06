@@ -113,12 +113,13 @@ on:
         default: false
         type: boolean
       render_engine:
-        description: "[motion_story] Motion renderer: python (fast built-in) or remotion (30fps React/SVG studio motion graphics)"
+        description: "[motion_story] Motion renderer: python (fast built-in), hyperframes (HTML/CSS studio), or remotion (React studio)"
         required: false
         default: "python"
         type: choice
         options:
           - python
+          - hyperframes
           - remotion
       voice:
         description: "[all video engines] Narrator Voice & Mood (use 'original' for natural voice / original clip audio)"
@@ -177,8 +178,11 @@ on:
         type: boolean
 
   schedule:
-    # Daily Slot (9:00 AM IST / 03:30 UTC): 1x daily trending `motion_story` Short
+    # Council-Bendable Release Windows (IST): Morning 9:00 AM, Afternoon 2:30 PM, Evening Peak 7:30 PM
+    # Step 0 checks the AI Council's schedule decision in brain/schedule_config.json and exits in 2s if this slot is skipped.
     - cron: "30 3 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 14 * * *"
 
 permissions:
   contents: write
@@ -211,6 +215,7 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
       PUBLIC_VIDEO_BASE_URL: ${{ secrets.PUBLIC_VIDEO_BASE_URL }}
+      CUSTOM_DOMAIN: ${{ secrets.CUSTOM_DOMAIN }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -268,7 +273,7 @@ jobs:
 
           defaults = {
               "auto_release_mode": "automatic_publish",
-              "engine": "motion_story",
+              "engine": "auto",
               "series_mode": True,
               "duration_preset": "short_45s",
               "dialogue_mode": False,
@@ -353,12 +358,34 @@ jobs:
 
           elif event_name == "schedule":
               mode = saved.get("auto_release_mode", "automatic_publish")
+              utc_h = time.gmtime().tm_hour
+              cur_slot = "morning" if utc_h < 7 else ("afternoon" if utc_h < 12 else "evening")
+              cs = saved.get("council_schedule") if isinstance(saved.get("council_schedule"), dict) else {}
+              pref_slot = str(cs.get("preferred_slot") or "morning").lower()
+              max_ppd = max(1, min(2, int(cs.get("posts_per_day") or 1)))
+              today_utc = time.strftime("%Y-%m-%d", time.gmtime())
+              today_runs = 0
+              if ledger_path.exists():
+                  try:
+                      _ld0 = json.loads(ledger_path.read_text(encoding="utf-8"))
+                      for _h in (_ld0.get("history") or [])[-10:]:
+                          if isinstance(_h, dict) and time.strftime("%Y-%m-%d", time.gmtime(int(_h.get("timestamp") or 0))) == today_utc:
+                              today_runs += 1
+                  except Exception:
+                      pass
+              slot_allowed = (cur_slot == pref_slot) or (max_ppd >= 2 and cur_slot in {"morning", "evening"})
               if mode == "manual_only":
                   print("Automatic daily release is paused (auto_release_mode=manual_only). Skipping scheduled run.")
                   emit("run_build", "false")
                   emit("run_publish", "false")
                   emit("commit_cfg", "false")
+              elif today_runs >= max_ppd or not slot_allowed:
+                  print(f"Council Schedule Gate: skipping slot='{cur_slot}' (preferred='{pref_slot}', today_runs={today_runs}/{max_ppd}).")
+                  emit("run_build", "false")
+                  emit("run_publish", "false")
+                  emit("commit_cfg", "false")
               else:
+                  print(f"Council Schedule Gate: ACTIVATED slot='{cur_slot}' (preferred='{pref_slot}', today_runs={today_runs}/{max_ppd}).")
                   emit("run_build", "true")
                   emit("run_publish", "false" if mode == "automatic_build_only" else "true")
                   emit("commit_cfg", "false")
@@ -502,7 +529,7 @@ jobs:
             SERIES_DAYS="3"
           fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            INPUT_ENGINE="${SCHED_ENGINE:-motion_story}"
+            INPUT_ENGINE="${SCHED_ENGINE:-auto}"
             SERIES_DAYS="${SCHED_SERIES_DAYS:-3}"
             INPUT_THEME="${SCHED_THEME:-Trending Science, Space & Untold Stories}"
             INPUT_ART_STYLE="${SCHED_ART_STYLE:-anime}"
@@ -519,10 +546,10 @@ jobs:
             if [ "$SCHED_ALLOW_ALL" = "true" ]; then
               ALLOW_FLAG="--allow-all-licenses"
             fi
-            if [ -z "$INPUT_TITLE" ] && { [ "$INPUT_ENGINE" = "motion_story" ] || [ "$INPUT_ENGINE" = "ai_faceless" ]; }; then
+            if [ -z "$INPUT_TITLE" ] && { [ "$INPUT_ENGINE" = "auto" ] || [ "$INPUT_ENGINE" = "motion_story" ] || [ "$INPUT_ENGINE" = "ai_faceless" ]; }; then
               AUTO_TOPIC_FLAG="--auto-topic"
             fi
-          elif [ -z "$INPUT_TITLE" ] && { [ "$INPUT_ENGINE" = "motion_story" ] || [ "$INPUT_ENGINE" = "ai_faceless" ]; }; then
+          elif [ -z "$INPUT_TITLE" ] && { [ "$INPUT_ENGINE" = "auto" ] || [ "$INPUT_ENGINE" = "motion_story" ] || [ "$INPUT_ENGINE" = "ai_faceless" ]; }; then
             AUTO_TOPIC_FLAG="--auto-topic"
           fi
 
