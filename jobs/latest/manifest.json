@@ -3,41 +3,41 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 3/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 1/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "Nikon Z70 Camera: Future of Photography (Part 3/3)",
+    "topic": "Owls in Towels: Viral Cutest Moment Ever (Part 1/3)",
     "theme": "Trending Science, Space & Untold Stories",
-    "art_style": "3d_pixar",
+    "art_style": "cyberpunk",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Host",
-    "archetype": "visionary photographer",
-    "primary_hex": "#1A1A2E",
-    "accent_hex": "#E94560",
-    "skin_hex": "#F2E8CF",
-    "aura_hex": "#00D4FF",
+    "name": "Owls in Towels: Viral Cu",
+    "archetype": "hero",
+    "primary_hex": "#3BC0C8",
+    "accent_hex": "#8A50F5",
+    "skin_hex": "#8D5524",
+    "aura_hex": "#37C0F8",
     "visual_world": "space"
   },
   "council_models_used": [
     "gemini-native",
     "groq-native",
     "openrouter:openrouter/free",
-    "openrouter:openrouter/free"
+    "groq-failover"
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Beyond the engineering marvels of the Nikon Z70 camera lies an unsolved photographic mystery waiting to unfold. What happens when automated optical precision begins capturing dimensions of light the human eye cannot perceive? Some theorists argue that future imaging technology might record momentary temporal shifts rat",
-    "ending_line": "Will this unprecedented evolution redefine art forever, or will unseen limits push back? Drop your theory below!",
+    "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 1/3): Ever seen an owl in a towel? In this cyberpunk sanctuary, a tiny towel turns a shy owl into a star in just 3 seconds. Deep inside a high‑tech rescue lab, scientists discovered that a simple towel can calm even the most skittish raptor. The towel mimics a natural roos",
+    "ending_line": "What happened next changed wildlife rehabilitation forever. Will you see the next chapter tomorrow? Comment below!",
     "visual_prompts": [
-      "Stylized 3d animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
-      "Stylized 3d animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
-      "Stylized 3d animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
-      "Stylized 3d animated film still, Pixar lighting quality, expressive cinematic render, global illumin",
-      "Stylized 3d animated film still, Pixar lighting quality, expressive cinematic render, global illumin"
+      "Cyberpunk wildlife sanctuary interior, neon cyan and magenta lights flickering on wet metallic surfa",
+      "Neon‑lit veterinary lab, rain streaks on glass, holographic monitors, an owl wrapped in a towel rest",
+      "Soft neon glow on a cybernetic medical table, a close‑up of an owl's eyes, the towel's fibers shimme",
+      "Holographic neon displays flicker across a rain‑slick cyberpunk alley, the owl's silhouette reflecte",
+      "Futuristic cyberpunk skyline, intense cyan and magenta lights cutting through a heavy rainstorm, the"
     ],
     "used_media_urls": []
   },
@@ -47,31 +47,23 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 40.92,
-      "duration_sec": 40.92,
-      "mp4_path": "jobs/latest/out/story_nikon_z70_camera_future_202612050436.mp4",
+      "end_sec": 45.73,
+      "duration_sec": 45.73,
+      "mp4_path": "jobs/latest/out/story_owls_in_towels_viral_cut_202612060433.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "Nikon Z70: Future of Photography ! | Part 3/3 #Shorts",
-      "ig_caption": "Explore the next frontier of imaging with the Nikon Z70. What will the future hold? #NikonZ70 #FutureOfPhotography #SpaceScience #MirrorlessPhotography #CameraTech #PhotoInnovation",
-      "hook_overlay": "🔭 UNLOCK THE FUTURE OF PHOTOGRAPHY",
+      "yt_title": "Cyberpunk Owl in Towel Goes Viral | Part 1/3 #Shorts",
+      "ig_caption": "🦉🛁 Cyberpunk owls in towels are the cutest thing you'll see today! #OwlsInTowels #CyberpunkWildlife #CyberpunkAnimals #NeonNature #TechWildlife",
+      "hook_overlay": "EVER SEEN AN OWL IN A TOWEL? WATCH...",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
         "groq-native",
         "openrouter:openrouter/free",
-        "openrouter:openrouter/free"
+        "groq-failover"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Nikon Z70 Camera: Future of Photography (Part 3/3)",
-      "published_platforms": {
-        "youtube": "RjFccUlju9I"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "RjFccUlju9I"
-      }
+      "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 1/3)"
     }
   ],
   "red_team_audit": {
@@ -80,13 +72,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796445468,
-  "published_at": 1796445470,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "RjFccUlju9I"
-    }
-  ]
+  }
 }
