@@ -1190,8 +1190,10 @@ _CINEMATIC_ACTIONS = ("cinematic_zoom_in", "dramatic_pull_back", "pan_left_to_ri
 
 
 def _strip_camera_directions(narration: str) -> str:
-    """Narration is spoken aloud by TTS, so visual/camera directions must never reach it."""
-    text = " ".join(str(narration or "").split())
+    """Narration is spoken aloud by TTS, so camera directions and Markdown symbols (*, _, `, #, ~) must never reach it."""
+    raw = str(narration or "")
+    raw = re.sub(r"[*_`~#]+", "", raw)
+    text = " ".join(raw.split())
     sentences = re.split(r"(?<=[.!?])\s+", text)
     kept = [x for x in sentences if x and not _CAMERA_DIRECTION_RE.search(x)]
     return " ".join(kept).strip() if kept else text
@@ -1553,7 +1555,7 @@ class RedTeamCriticRobot:
                 issues.append("Script used generic template fallback")
                 rewrite_raw = council.invoke_stage(
                     "groq",
-                    "You are a Red-Team Critic rewriting a weak template script into 5 sharp, topic-accurate scenes. Output ONLY strict JSON.",
+                    "You are a Red-Team Critic rewriting a weak script into 5 sharp, plain 8th-grade spoken-English scenes (zero markdown *, zero jargon, concrete 2-word filmable stock_keywords). Output ONLY strict JSON.",
                     f"Topic: {topic}\nFact Brief: {fact_brief or 'Use undisputed general facts only'}\n"
                     'Output ONLY JSON: {"yt_title": str, "hook_overlay": str, "ig_caption": str, '
                     '"scenes": [{"narration": str, "visual_prompt": str, "stock_keywords": str}]}',
@@ -2583,7 +2585,7 @@ class AICouncil:
             f"Character/Subject Lock: {character_desc or 'Topic-matched consistent visual subject'}\n"
             f"{fact_clause}"
             f"ICP:\n{brain.identity_icp}\n"
-            "Give 5 short scenes with spoken narration (12-16 words each, zero camera directions, zero invented numbers), a vivid visual_prompt matching the Art Style (pure scenery/action, NO logos, NO text, NO signs), and a 2-3 word stock_keywords phrase for each scene.",
+            "Give 5 short scenes with spoken narration (12-16 words each, plain 8th-grade spoken English grounded in real facts, ZERO markdown asterisks/underscores, ZERO academic jargon, ZERO camera directions, ZERO invented numbers), a vivid visual_prompt matching the Art Style (pure scenery/action, NO logos, NO text, NO signs), and a concrete 2-word filmable stock_keywords phrase for each scene (e.g. 'server room', 'bitcoin coin', 'rocket launch').",
         )
         s2 = self.invoke_stage(
             "groq",
@@ -2689,9 +2691,9 @@ class AICouncil:
             "- Only use `timeline_reveal` if the years/milestones are 100% verified.\n"
             "- Otherwise use pure cinematic motion (`cinematic_zoom_in`, `dramatic_pull_back`, `pan_left_to_right`, `pan_right_to_left`, `spotlight_drift`, `pulse_beat_zoom`, `focus_callout`).\n"
             + ("BOARD-DIRECTED SPECIALIST CAST (3 Experts in Sync): Write a sharp, natural back-and-forth between 3 specialists: `host` (Lead Strategist & Anchor who frames the big picture), `guest` (Field Skeptic & Audience Advocate who challenges assumptions and asks the tough question), and `bot` (Chief Data & Tech Analyst who drops the surprising mechanism, verified fact, or twist). Alternate speakers every scene and pick an `emotion` from [explaining, excited, shocked, skeptical, thinking, celebrating] matching their specialist reaction!\n" if dialogue_mode else "")
-            + "For EVERY scene include: action, speaker (host/guest/bot), emotion, narration (12-18 words of natural spoken dialogue/voiceover, NO camera directions), top_label (<=4 words), "
+            + "For EVERY scene include: action, speaker (host/guest/bot), emotion, narration (12-18 words of plain 8th-grade spoken English grounded in real facts, ZERO markdown asterisks/underscores, ZERO academic jargon, NO camera directions), top_label (<=4 words), "
             "visual_prompt (pure atmospheric scene/character/environment matching topic & art_style — STRICTLY NO logos, NO signs, NO letters, NO text), "
-            "stock_keywords (2-4 concrete real-world nouns spoken in THIS scene), stat_text (verified short stat or ''), "
+            "stock_keywords (2 concrete filmable real-world nouns for THIS scene, e.g. 'server room', 'city night'), stat_text (verified short stat or ''), "
             "quote_title, quote_text, timeline_steps (3 verified short milestone labels), and callout_label.",
         )
         s2 = self.invoke_stage(
@@ -2779,7 +2781,7 @@ class AICouncil:
                         "action": act,
                         "speaker": _sp,
                         "emotion": _emo,
-                        "narration": str(sc["narration"]).strip(),
+                        "narration": _strip_camera_directions(str(sc["narration"]).strip()),
                         "top_label": _trim_words(str(sc.get("top_label") or topic), 28).upper(),
                         "visual_prompt": str(sc.get("visual_prompt") or f"{topic}, {theme}, {art_style}").strip(),
                         "stock_keywords": str(sc.get("stock_keywords") or f"{v_world.replace('_', ' ')} {topic}")[:42].strip(),
@@ -3762,7 +3764,7 @@ renderMods(); renderChk(); calcROI(); updateRank();
             dp_ass_esc = escape_ffmpeg_filter_path(dp_ass)
             run_cmd([
                 "ffmpeg", "-y", "-i", str(raw_motion_promo),
-                "-vf", f"scale=1080:1920,drawbox=x=0:y=ih*0.66:w=iw:h=ih*0.34:color=black@0.38:t=fill,ass='{dp_ass_esc}'",
+                "-vf", f"scale=1080:1920,ass='{dp_ass_esc}'",
                 "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,apad=whole_dur={target_dur:.2f}",
                 "-t", f"{target_dur:.2f}",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -4424,7 +4426,7 @@ def format_ass_time(sec: float) -> str:
 
 
 def sanitize_ass_text(raw: str) -> str:
-    return re.sub(r"[{}\\\r\n]+", "", raw).strip()
+    return re.sub(r"[{}\\\r\n*_`~]+", "", str(raw or "")).strip()
 
 
 def _ass_font_family(script_info: tuple[str, str] | None) -> str:
@@ -4456,7 +4458,7 @@ def write_ass_captions(
     if (light_theme or middle_band) and res_y >= res_x:
         cap_margin_v = int(res_y * 0.44)  # Sits cleanly in the middle band between top visual card & bottom mascot
     else:
-        cap_margin_v = int(res_y * (0.18 if res_y >= res_x else 0.08))
+        cap_margin_v = int(res_y * (0.27 if res_y >= res_x else 0.08))  # Clears YouTube Shorts bottom UI safely
     hook_margin_v = int(res_y * (0.12 if res_y >= res_x else 0.06))
     font_default = 70 if res_y >= 1350 else 44
     font_hook = 56 if res_y >= 1350 else 38
@@ -4465,9 +4467,9 @@ def write_ass_captions(
     script_info = _detect_script(sample_ass)
     ass_font = _ass_font_family(script_info)
     if light_theme:
-        prim_c, hi_c, out_c, back_c, out_w = "&H00241E1C", "&H002258E2", "&H00F4EFE6", "&H00F4EFE6", 2
+        prim_c, hi_c, out_c, back_c, out_w, shadow_d = "&H00241E1C", "&H002258E2", "&H00F4EFE6", "&H00F4EFE6", 2, 1
     else:
-        prim_c, hi_c, out_c, back_c, out_w = "&H00FFFFFF", "&H0000D7FF", "&H00000000", "&H80000000", 4
+        prim_c, hi_c, out_c, back_c, out_w, shadow_d = "&H00FFFFFF", "&H0000D7FF", "&H00000000", "&H80000000", 6, 3
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {res_x}
@@ -4475,7 +4477,7 @@ PlayResY: {res_y}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{ass_font},{font_default},{prim_c},{hi_c},{out_c},{back_c},-1,0,0,0,100,100,0,0,1,{out_w},0,2,70,70,{cap_margin_v},1
+Style: Default,{ass_font},{font_default},{prim_c},{hi_c},{out_c},{back_c},-1,0,0,0,100,100,0,0,1,{out_w},{shadow_d},2,70,70,{cap_margin_v},1
 Style: HookBanner,{ass_font},{font_hook},{hi_c},{prim_c},{out_c},&H99000000,-1,0,0,0,100,100,0,0,3,3,0,8,80,80,{hook_margin_v},1
 
 [Events]
@@ -5560,6 +5562,18 @@ def _fetch_pixabay_scene_video(
         theme_fb = ["cinematic clouds timelapse", "ocean waves dramatic", "futuristic city lights"]
     queries = list(dict.fromkeys([q for q in (clean_q, short_q, theme_fb[(scene_num - 1) % len(theme_fb)]) if q]))
     try:
+        def _filter_relevant_hits(raw_hits: list[dict[str, Any]], query_str: str) -> list[dict[str, Any]]:
+            stop_w = {"the", "and", "for", "with", "from", "into", "over", "under", "about", "that", "this", "scene", "video", "shot", "dark", "light", "cinematic"}
+            q_tokens = {w for w in re.findall(r"[a-z]{3,}", query_str.lower()) if w not in stop_w}
+            if not q_tokens:
+                return raw_hits
+            matched: list[dict[str, Any]] = []
+            for h in raw_hits:
+                tag_words = set(re.findall(r"[a-z]{3,}", str(h.get("tags") or "").lower()))
+                if q_tokens & tag_words:
+                    matched.append(h)
+            return matched
+
         hits: list[dict[str, Any]] = []
         used_q = clean_q or "cinematic"
         for q_try in queries:
@@ -5569,17 +5583,20 @@ def _fetch_pixabay_scene_video(
                     "key": pixabay_key,
                     "q": q_try[:95],
                     "safesearch": "true",
-                    "per_page": 10,
+                    "per_page": 12,
                 })
             )
             req = urllib.request.Request(search_url, headers={"User-Agent": "JagnorAIStudio/2.0"})
             raw, _ = urlopen_with_retry(req, timeout=25, max_attempts=2)
             data = json.loads(raw.decode("utf-8"))
-            hits = data.get("hits") or []
-            if hits:
+            raw_hits = data.get("hits") or []
+            rel_hits = _filter_relevant_hits(raw_hits, q_try)
+            if rel_hits:
+                hits = rel_hits
                 used_q = q_try
                 break
         if not hits:
+            log.info("Scene %d Pixabay Video returned no tag-relevant clips for '%s'; falling back to AI art.", scene_num, clean_q[:30])
             return False
         clean_q = used_q
 
@@ -5777,7 +5794,8 @@ def _synthesize_scene_voiceover(text: str, out_wav: Path, voice: str = "deep_mal
     Falls back to a timed silent WAV only if offline or `edge-tts` is missing.
     """
     resolved_voice, rate, pitch = _resolve_voice_preset(voice)
-    text = " ".join(str(text or "").split()).strip() or "Discover the hidden story behind this moment."
+    text = _strip_camera_directions(str(text or ""))
+    text = re.sub(r"[*_`~#]+", "", text).strip() or "Discover the hidden story behind this moment."
     mp3_tmp = out_wav.with_suffix(".mp3")
     est_dur = max(3.2, min(9.5, len(text.split()) / 2.6))
     locale = resolved_voice.split("-")[0:2]
@@ -5981,7 +5999,7 @@ def run_ai_faceless_engine(
         "ffmpeg", "-y",
         "-i", str(merged_mp4),
         "-t", f"{min(58.0, cursor_t):.3f}",
-        "-vf", f"scale=1080:1920,drawbox=x=0:y=ih*0.66:w=iw:h=ih*0.34:color=black@0.38:t=fill,ass='{ass_escaped}'",
+        "-vf", f"scale=1080:1920,ass='{ass_escaped}'",
         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
@@ -7688,7 +7706,7 @@ def run_motion_story_engine(
             "ffmpeg", "-y",
             "-i", str(merged_mp4),
             "-t", f"{final_dur:.3f}",
-            "-vf", f"scale={target_sz[0]}:{target_sz[1]}{'' if (art_style or '').lower() == 'editorial_mascot' else ',drawbox=x=0:y=ih*0.66:w=iw:h=ih*0.34:color=black@0.38:t=fill'},ass='{ass_escaped}'",
+            "-vf", f"scale={target_sz[0]}:{target_sz[1]},ass='{ass_escaped}'",
             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
