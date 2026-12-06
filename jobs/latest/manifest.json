@@ -3,7 +3,7 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "APPROVAL_PENDING",
+  "status": "PUBLISHED",
   "source_url": "motion_story:Anthropic and OpenAI Reveal Breakthrough Crypto Tech",
   "language": "English",
   "settings_applied": {
@@ -69,7 +69,15 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Anthropic and OpenAI Reveal Breakthrough Crypto Tech"
+      "source_url": "motion_story:Anthropic and OpenAI Reveal Breakthrough Crypto Tech",
+      "published_platforms": {
+        "youtube": "ad8jn1B3ERs"
+      },
+      "published": true,
+      "receipt": {
+        "clip_id": "story_01",
+        "youtube": "ad8jn1B3ERs"
+      }
     }
   ],
   "red_team_audit": {
@@ -78,5 +86,13 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  }
+  },
+  "approved_at": 1796567298,
+  "published_at": 1796567300,
+  "published_receipts": [
+    {
+      "clip_id": "story_01",
+      "youtube": "ad8jn1B3ERs"
+    }
+  ]
 }
