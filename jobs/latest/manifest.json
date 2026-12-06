@@ -3,43 +3,49 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 1/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:Anthropic and OpenAI Reveal Breakthrough Crypto Tech",
   "language": "English",
   "settings_applied": {
-    "topic": "Owls in Towels: Viral Cutest Moment Ever (Part 1/3)",
-    "theme": "Trending Science, Space & Untold Stories",
-    "art_style": "cyberpunk",
-    "voice": "deep_male",
+    "topic": "Anthropic and OpenAI Reveal Breakthrough Crypto Tech",
+    "theme": "Universal Storytelling",
+    "art_style": "original",
+    "voice": "indian_storyteller_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Owls in Towels: Viral Cu",
-    "archetype": "hero",
-    "primary_hex": "#3BC0C8",
-    "accent_hex": "#8A50F5",
-    "skin_hex": "#8D5524",
-    "aura_hex": "#37C0F8",
-    "visual_world": "space"
+    "name": "The AI Architect",
+    "archetype": "digital guardian",
+    "primary_hex": "#0B0F19",
+    "accent_hex": "#00FFFF",
+    "skin_hex": "#111111",
+    "aura_hex": "#A855F7",
+    "visual_world": "tech_ai"
   },
   "council_models_used": [
     "gemini-native",
     "groq-native",
-    "openrouter:openrouter/free",
-    "groq-failover"
+    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "openrouter:openrouter/free"
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 1/3): Ever seen an owl in a towel? In this cyberpunk sanctuary, a tiny towel turns a shy owl into a star in just 3 seconds. Deep inside a high‑tech rescue lab, scientists discovered that a simple towel can calm even the most skittish raptor. The towel mimics a natural roos",
-    "ending_line": "What happened next changed wildlife rehabilitation forever. Will you see the next chapter tomorrow? Comment below!",
+    "recap": "Anthropic and OpenAI Reveal Breakthrough Crypto Tech: What if the AI that writes code could also *prove* every line is untampered, in real time? Born from a safety split at OpenAI, Anthropic’s Claude models were built to *question* their own answers before they are sent out. Their agents run on a *cryptographic proof s",
+    "ending_line": "If every decision is cryptographically signed, who—or what—holds the master key to this AI-driven vault?",
     "visual_prompts": [
-      "Cyberpunk wildlife sanctuary interior, neon cyan and magenta lights flickering on wet metallic surfa",
-      "Neon‑lit veterinary lab, rain streaks on glass, holographic monitors, an owl wrapped in a towel rest",
-      "Soft neon glow on a cybernetic medical table, a close‑up of an owl's eyes, the towel's fibers shimme",
-      "Holographic neon displays flicker across a rain‑slick cyberpunk alley, the owl's silhouette reflecte",
-      "Futuristic cyberpunk skyline, intense cyan and magenta lights cutting through a heavy rainstorm, the"
+      "Flickering holographic code cascade spilling from a black-glass server, neon-cyan glitch artifacts, ",
+      "A sleek workstation rotating slowly, its screen reflecting a 3-D lattice of safety-metrics, low-key ",
+      "Macro view of a silicon wafer with glowing proof-trace lines pulsing across, amber-blue rim light, u",
+      "Abstract streams of luminous code intersecting, each node flashing a tiny zero-knowledge badge, deep",
+      "A high-precision metallic lock rotating slowly in a void, rim-lit with cold steel-blue, ultra-detail"
     ],
-    "used_media_urls": []
+    "used_media_urls": [
+      "https://cdn.pixabay.com/video/2017/01/01/6973-197914400_medium.mp4",
+      "https://cdn.pixabay.com/video/2018/02/09/14214-255797028_medium.mp4",
+      "https://cdn.pixabay.com/video/2021/01/29/63328-506377472_medium.mp4",
+      "https://cdn.pixabay.com/video/2021/08/16/85350-590746473_medium.mp4",
+      "https://cdn.pixabay.com/video/2023/11/02/187588-880665640_medium.mp4"
+    ]
   },
   "clips": [
     {
@@ -47,31 +53,23 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 45.73,
-      "duration_sec": 45.73,
-      "mp4_path": "jobs/latest/out/story_owls_in_towels_viral_cut_202612060433.mp4",
+      "end_sec": 47.78,
+      "duration_sec": 47.78,
+      "mp4_path": "jobs/latest/out/story_anthropic_and_openai_rev_202612061426.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "Cyberpunk Owl in Towel Goes Viral | Part 1/3 #Shorts",
-      "ig_caption": "🦉🛁 Cyberpunk owls in towels are the cutest thing you'll see today! #OwlsInTowels #CyberpunkWildlife #CyberpunkAnimals #NeonNature #TechWildlife",
-      "hook_overlay": "EVER SEEN AN OWL IN A TOWEL? WATCH...",
+      "yt_title": "AI + Crypto: Unbreakable Code? #Shorts",
+      "ig_caption": "🔐✨ Anthropic & OpenAI are building AI that can *prove* every line of code it writes. From self‑questioning Claude models to zero‑knowledge audits, the future of trustworthy AI is arriving—one cryptographic proof at a time.\n\n👀 Swipe through to see how the tech works and tell us: which part of this AI‑crypto marriage excites you the most? #AI #Crypto #ZeroKnowledge #TechBreakthrough #FutureOfAI #AIgovernance #CryptoSecurity #ZeroKnowledgeProof",
+      "hook_overlay": "🔐 AI + CRYPTO = UNBREAKABLE CODE?",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
         "groq-native",
-        "openrouter:openrouter/free",
-        "groq-failover"
+        "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 1/3)",
-      "published_platforms": {
-        "youtube": "EPbRFPfnmsA"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "EPbRFPfnmsA"
-      }
+      "source_url": "motion_story:Anthropic and OpenAI Reveal Breakthrough Crypto Tech"
     }
   ],
   "red_team_audit": {
@@ -80,13 +78,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796531714,
-  "published_at": 1796531717,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "EPbRFPfnmsA"
-    }
-  ]
+  }
 }
