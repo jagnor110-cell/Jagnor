@@ -3,24 +3,24 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Anthropic and OpenAI Reveal Breakthrough Crypto Tech",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:Snakes Cartwheel in Slow Motion—Mind Blowing!",
   "language": "English",
   "settings_applied": {
-    "topic": "Anthropic and OpenAI Reveal Breakthrough Crypto Tech",
+    "topic": "Snakes Cartwheel in Slow Motion—Mind Blowing!",
     "theme": "Universal Storytelling",
     "art_style": "original",
     "voice": "indian_storyteller_male",
     "character_desc": ""
   },
   "character": {
-    "name": "The AI Architect",
-    "archetype": "digital guardian",
-    "primary_hex": "#0B0F19",
-    "accent_hex": "#00FFFF",
-    "skin_hex": "#111111",
-    "aura_hex": "#A855F7",
-    "visual_world": "tech_ai"
+    "name": "Coil",
+    "archetype": "cartwheeling survival trickster",
+    "primary_hex": "#0D1117",
+    "accent_hex": "#31F2C9",
+    "skin_hex": "#24352B",
+    "aura_hex": "#7DF9FF",
+    "visual_world": "nature"
   },
   "council_models_used": [
     "gemini-native",
@@ -30,21 +30,20 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Anthropic and OpenAI Reveal Breakthrough Crypto Tech: What if the AI that writes code could also *prove* every line is untampered, in real time? Born from a safety split at OpenAI, Anthropic’s Claude models were built to *question* their own answers before they are sent out. Their agents run on a *cryptographic proof s",
-    "ending_line": "If every decision is cryptographically signed, who—or what—holds the master key to this AI-driven vault?",
+    "recap": "What if a leg-less creature could roll like a wheel? Watch a wild snake spin into a perfect cartwheel in ultra-slow motion that looks like sci-fi. Normally, a leg-less snake just slides away, its spine a flexible rope. But here, the same spine stores kinetic energy like a spring. When danger looms, the snake snaps its ",
+    "ending_line": "One spine, one wheel: nature's fastest rolling trick. What would you design to beat this living wheel?",
     "visual_prompts": [
-      "Flickering holographic code cascade spilling from a black-glass server, neon-cyan glitch artifacts, ",
-      "A sleek workstation rotating slowly, its screen reflecting a 3-D lattice of safety-metrics, low-key ",
-      "Macro view of a silicon wafer with glowing proof-trace lines pulsing across, amber-blue rim light, u",
-      "Abstract streams of luminous code intersecting, each node flashing a tiny zero-knowledge badge, deep",
-      "A high-precision metallic lock rotating slowly in a void, rim-lit with cold steel-blue, ultra-detail"
+      "A dark glossy snake mid-air forming a flawless vertical loop on a rain-slick forest floor, rim light",
+      "Close-up of a sleek black snake gliding over moss-covered rocks, silver rim light tracing its spine,",
+      "Snake arching vertically, muscles bulging under glossy scales, rim lighting accentuating the tension",
+      "Snake mid-air, body forming a perfect wheel as it rolls down a steep, muddy incline, water droplets ",
+      "Silhouette of the curled snake rolling into misty night shadows across a rugged hillside, backlight "
     ],
     "used_media_urls": [
-      "https://cdn.pixabay.com/video/2017/01/01/6973-197914400_medium.mp4",
-      "https://cdn.pixabay.com/video/2018/02/09/14214-255797028_medium.mp4",
-      "https://cdn.pixabay.com/video/2021/01/29/63328-506377472_medium.mp4",
-      "https://cdn.pixabay.com/video/2021/08/16/85350-590746473_medium.mp4",
-      "https://cdn.pixabay.com/video/2023/11/02/187588-880665640_medium.mp4"
+      "https://cdn.pixabay.com/video/2017/08/30/11721-231759067_medium.mp4",
+      "https://cdn.pixabay.com/video/2022/12/21/143788-784138272_medium.mp4",
+      "https://cdn.pixabay.com/video/2023/05/16/163305-827461442_medium.mp4",
+      "https://cdn.pixabay.com/video/2025/06/03/283533_medium.mp4"
     ]
   },
   "clips": [
@@ -53,14 +52,14 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 47.78,
-      "duration_sec": 47.78,
-      "mp4_path": "jobs/latest/out/story_anthropic_and_openai_rev_202612061426.mp4",
+      "end_sec": 48.09,
+      "duration_sec": 48.09,
+      "mp4_path": "jobs/latest/out/story_snakes_cartwheel_in_slow_202612061605.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "AI + Crypto: Unbreakable Code? #Shorts",
-      "ig_caption": "🔐✨ Anthropic & OpenAI are building AI that can *prove* every line of code it writes. From self‑questioning Claude models to zero‑knowledge audits, the future of trustworthy AI is arriving—one cryptographic proof at a time.\n\n👀 Swipe through to see how the tech works and tell us: which part of this AI‑crypto marriage excites you the most? #AI #Crypto #ZeroKnowledge #TechBreakthrough #FutureOfAI #AIgovernance #CryptoSecurity #ZeroKnowledgeProof",
-      "hook_overlay": "🔐 AI + CRYPTO = UNBREAKABLE CODE?",
+      "yt_title": "Snake Cartwheel in Slow Motion #Shorts",
+      "ig_caption": "When a snake turns its spine into a living wheel, physics gets a wild new player. Slow-mo footage, gravity tricks, and a question for the tech-savvy: can we design a machine that out-rolls nature? Drop your wildest ideas below. #NatureHacks #SlowMoScience #SnakePhysics",
+      "hook_overlay": "WHAT IF A LEG-LESS ANIMAL COULD...",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
@@ -69,15 +68,7 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Anthropic and OpenAI Reveal Breakthrough Crypto Tech",
-      "published_platforms": {
-        "youtube": "ad8jn1B3ERs"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "ad8jn1B3ERs"
-      }
+      "source_url": "motion_story:Snakes Cartwheel in Slow Motion—Mind Blowing!"
     }
   ],
   "red_team_audit": {
@@ -86,13 +77,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796567298,
-  "published_at": 1796567300,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "ad8jn1B3ERs"
-    }
-  ]
+  }
 }
