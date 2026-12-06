@@ -3561,9 +3561,9 @@ def run_digital_product_engine(
             )
 
             # 2. Netflix-Style Dark Luxury Portal Web App (`index.html`: Obsidian/Gold UI, Module Cards, XP & Rank Progression, Live Quiz, Daily Streak, Calculator)
-            chaps_json = json.dumps(chapters, ensure_ascii=False).replace("</", "<\/")
-            quiz_json = json.dumps(quiz_items, ensure_ascii=False).replace("</", "<\/")
-            chk_json = json.dumps(checklist_items, ensure_ascii=False).replace("</", "<\/")
+            chaps_json = json.dumps(chapters, ensure_ascii=False).replace("</", r"<\/")
+            quiz_json = json.dumps(quiz_items, ensure_ascii=False).replace("</", r"<\/")
+            chk_json = json.dumps(checklist_items, ensure_ascii=False).replace("</", r"<\/")
             app_html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{safe_title} — Executive Portal</title>
 <style>
@@ -7195,7 +7195,7 @@ const SceneView: React.FC<{scene: SceneItem; artStyle: string; dialogueMode: boo
   const bg = isLight ? "#F6F1E9" : "#0F172A";
   const fg = isLight ? "#1E2028" : "#F8FAFC";
   const accent = isLight ? "#E25822" : "#F5C451";
-  const words = (scene.narration || "").split(/\s+/).filter(Boolean);
+  const words = (scene.narration || "").split(/\\s+/).filter(Boolean);
   const activeIdx = words.length > 0 ? Math.min(words.length - 1, Math.max(0, Math.floor((frame / safeFrames) * words.length))) : 0;
   const chunkStart = Math.floor(activeIdx / 5) * 5;
   const visibleWords = words.slice(chunkStart, chunkStart + 5);
@@ -8619,7 +8619,7 @@ def main() -> int:
                 platforms=platforms,
                 max_daily_posts=args.max_daily_posts,
                 min_gap_hours=args.min_gap_hours,
-                skip_spacing_check=args.skip_spacing_check,
+                skip_spacing_check=(args.skip_spacing_check or os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"),
                 apply_jitter=args.apply_jitter,
                 dry_run=args.dry_run_publish,
                 public_dir=public_dir,
