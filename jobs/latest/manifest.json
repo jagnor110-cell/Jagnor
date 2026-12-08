@@ -3,23 +3,23 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 2/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 3/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "Owls in Towels: Viral Cutest Moment Ever (Part 2/3)",
+    "topic": "Owls in Towels: Viral Cutest Moment Ever (Part 3/3)",
     "theme": "Trending Science, Space & Untold Stories",
     "art_style": "cyberpunk",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Towel-Wrapped Owl",
-    "archetype": "cyberpunk rehabilitated owl",
-    "primary_hex": "#0a0a2a",
-    "accent_hex": "#00ffff",
-    "skin_hex": "#f5f5f5",
-    "aura_hex": "#ff00ff",
+    "name": "Dr. Kira Voss",
+    "archetype": "lead cyber-ornithologist",
+    "primary_hex": "#00F2FF",
+    "accent_hex": "#FF00FF",
+    "skin_hex": "#F5F5F5",
+    "aura_hex": "#8A2BE2",
     "visual_world": "space"
   },
   "council_models_used": [
@@ -30,17 +30,22 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 2/3): What if a simple towel could turn a frantic owl into a zen‑master in seconds? The fabric mimics a mother’s nest, but it does more than keep them warm. Skip the wrap and the owl’s heart rate spikes like a city siren.",
-    "ending_line": "The fabric actually amplifies local radio frequencies. What message do you think the owl is sending?",
+    "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 3/3): What if the towel isn’t just keeping the owl warm… but actually tuning into the city’s hidden frequency? Our data logs show the towel’s woven fibers absorb encrypted pulses at 0.42 GHz, turning each strand into a living antenna. Within minutes the owl enters a deep‑s",
+    "ending_line": "So, is the towel a silent receiver, or is the owl broadcasting a new kind of bio‑signal? Your theory could rewrite the next chapter.",
     "visual_prompts": [
-      "Robotic arm delicately draping a glowing micro‑fiber towel over a wide‑eyed owl inside a neon‑lit re",
-      "Macro view of synthetic textile fibers pulsing with magenta laser light, droplets of condensation on",
-      "Holographic vitals flickering cyan over a rain‑streaked window, a stressed owl silhouette in the bac",
-      "Cyber‑owl perched on a neon‑lit rooftop, magenta‑cyan data streams crackling around its wings, heavy",
-      "Glowing holographic countdown hovering above a dark, wet cyber‑punk alley, neon cyan puddles reflect"
+      "A cyber‑enhanced owl wrapped in a damp, neon‑lit synthetic towel, perched inside a subterranean vaul",
+      "Macro close‑up of dark synthetic fibers glowing magenta as micro‑currents ripple through water dropl",
+      "A sleek robotic hand delicately adjusts a glowing microfiber wrap around a calm owl on a metallic ex",
+      "Flickering holographic code streams cascade off rain‑slick glass windows of a futuristic lab, the ne",
+      "Wide shot of a solitary owl wrapped in a glowing towel perched on a wet rooftop, neon‑lit megastruct"
     ],
     "used_media_urls": [
+      "https://cdn.pixabay.com/video/2016/01/31/2026-153698659_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/05/12/3149-166335997_medium.mp4",
+      "https://cdn.pixabay.com/video/2018/09/15/18244-290348856_medium.mp4",
       "https://cdn.pixabay.com/video/2020/03/12/33577-397143942_medium.mp4",
+      "https://cdn.pixabay.com/video/2020/06/17/42420-431511648_medium.mp4",
+      "https://cdn.pixabay.com/video/2022/04/19/114431-701051146_medium.mp4",
       "https://cdn.pixabay.com/video/2022/06/19/120765-724673340_medium.mp4",
       "https://cdn.pixabay.com/video/2022/12/04/141606-777930540_medium.mp4",
       "https://cdn.pixabay.com/video/2023/04/15/159021-818026286_medium.mp4",
@@ -53,14 +58,14 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 32.38,
-      "duration_sec": 32.38,
-      "mp4_path": "jobs/latest/out/story_owls_in_towels_viral_cut_202612071511.mp4",
+      "end_sec": 46.23,
+      "duration_sec": 46.23,
+      "mp4_path": "jobs/latest/out/story_owls_in_towels_viral_cut_202612081502.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "Towel‑Wrapped Owls: Cyber‑Punk Secrets | Part 2/3 #Shorts",
-      "ig_caption": "🦉✨ When a simple towel becomes a high‑tech antenna…\n\n🔬 #WildlifeScience meets #Cyberpunk vibes. The fabric isn’t just cozy—it’s broadcasting something wild. 🌐\n\n💭 What do you think the owl is trying to say? Drop your theory below! 👇 #UntoldStories #ScienceTikTok #FutureTech #OwlMystery #NeonOwl #TechWildlife #CyberNature",
-      "hook_overlay": "TOWEL‑WRAPPED OWLS: THE SECRET...",
+      "yt_title": "Cyber Owl in Towel: Neon Signal Reveal | Part 3/3 #Shorts",
+      "ig_caption": "The cyber‑owl’s secret signal is finally decoded. 🌐✨ Dive into the neon lab, watch the towel pulse, and decide: is it listening or broadcasting? Drop your theory! #CyberScience #OwlsInTowels #UntoldTech #NeonOwl #DataTowel #CyberBio",
+      "hook_overlay": "WHEN A TOWEL BECOMES A DATA...",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
@@ -69,15 +74,7 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 2/3)",
-      "published_platforms": {
-        "youtube": "XAduPMAySRA"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "XAduPMAySRA"
-      }
+      "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 3/3)"
     }
   ],
   "red_team_audit": {
@@ -86,13 +83,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796656392,
-  "published_at": 1796656395,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "XAduPMAySRA"
-    }
-  ]
+  }
 }

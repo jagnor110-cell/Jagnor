@@ -1,8 +1,8 @@
 {
   "council_schedule": {
-    "preferred_slot": "evening",
+    "preferred_slot": "morning",
     "posts_per_day": 1,
-    "reason": "Continuing active series 'Owls in Towels: Viral Cutest Moment Ever' in evening peak window (7:30 PM IST)",
-    "updated_utc": "2026-12-07 15:12 UTC"
+    "reason": "Fresh series launch in morning discovery window (9:00 AM IST)",
+    "updated_utc": "2026-12-08 15:02 UTC"
   }
 }
