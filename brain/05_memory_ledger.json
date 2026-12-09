@@ -1,6 +1,7 @@
 {
-  "spend_date_utc": "2026-12-08",
+  "spend_date_utc": "2026-12-09",
   "processed_items": [
+    "ai_faceless:chrome goes post‑quantum: new hybrid crypto explained (part 1/3):20261209",
     "ai_faceless:how deep is space actually is:20261121",
     "ai_faceless:revolutionary pill just c:20261122",
     "motion_story:anthropic and openai reveal breakthrough crypto tech:20261206",
@@ -27,7 +28,7 @@
     "motion_story:why gta vi is breaking every gaming record:20261122"
   ],
   "allowlisted_channels": [],
-  "daily_spend_usd": 0.1,
+  "daily_spend_usd": 0.12,
   "daily_budget_cap_usd": 5.0,
   "publish_log": [
     {
@@ -419,6 +420,16 @@
         "character": "Dr. Kira Voss",
         "mp4_path": "jobs/latest/out/story_owls_in_towels_viral_cut_202612081502.mp4"
       }
+    },
+    {
+      "timestamp": 1796792562,
+      "engine": "ai_faceless",
+      "item_key": "ai_faceless:chrome goes post‑quantum: new hybrid crypto explained (part 1/3):20261209",
+      "cost_usd": 0.12,
+      "summary": {
+        "topic": "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 1/3)",
+        "mp4_path": "jobs/latest/out/faceless_chrome_goes_post_quantum_202612090502.mp4"
+      }
     }
   ],
   "completed_series_topics": [
@@ -426,68 +437,38 @@
     "East Coast Thanksgiving Storm: Rain, Wind, Travel Chaos",
     "Gold Prices Soar: What It Means for You",
     "Nikon Z70 Camera: Future of Photography",
-    "Owls in Towels: Viral Cutest Moment Ever"
+    "Owls in Towels: Viral Cutest Moment Ever",
+    "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained"
   ],
   "active_series": {
-    "engine": "motion_story",
-    "base_topic": "Owls in Towels: Viral Cutest Moment Ever",
-    "fact_brief": "Trending headline only: Owls in Towels: Viral Cutest Moment Ever. No other verified facts available - use no numbers, dates or sales figures.",
-    "day": 3,
+    "engine": "ai_faceless",
+    "base_topic": "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained",
+    "fact_brief": "Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256.",
+    "day": 1,
     "max_days": 3,
-    "art_style": "cyberpunk",
-    "series_index": 4,
+    "art_style": "comic_book",
+    "series_index": 5,
     "episodes": [
       {
         "part": 1,
-        "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 1/3): Ever seen an owl in a towel? In this cyberpunk sanctuary, a tiny towel turns a shy owl into a star in just 3 seconds. Deep inside a high‑tech rescue lab, scientists discovered that a simple towel can calm even the most skittish raptor. The towel mimics a natural roos",
-        "ending_line": "What happened next changed wildlife rehabilitation forever. Will you see the next chapter tomorrow? Comment below!"
-      },
-      {
-        "part": 2,
-        "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 2/3): What if a simple towel could turn a frantic owl into a zen‑master in seconds? The fabric mimics a mother’s nest, but it does more than keep them warm. Skip the wrap and the owl’s heart rate spikes like a city siren.",
-        "ending_line": "The fabric actually amplifies local radio frequencies. What message do you think the owl is sending?"
-      },
-      {
-        "part": 3,
-        "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 3/3): What if the towel isn’t just keeping the owl warm… but actually tuning into the city’s hidden frequency? Our data logs show the towel’s woven fibers absorb encrypted pulses at 0.42 GHz, turning each strand into a living antenna. Within minutes the owl enters a deep‑s",
-        "ending_line": "So, is the towel a silent receiver, or is the owl broadcasting a new kind of bio‑signal? Your theory could rewrite the next chapter."
+        "recap": "Chrome just got a quantum-proof shield—and you've never seen it before. The world's most popular browser quietly upgraded its core security setup to protect your private web traffic. Instead of relying on older math alone, engineers added a powerful new post quantum algorithm layer.",
+        "ending_line": "How does this new math actually stop attacks? Follow for Part 2 tomorrow to see how."
       }
     ],
     "used_visual_prompts": [
-      "Cyberpunk wildlife sanctuary interior, neon cyan and magenta lights flickering on wet metallic surfa",
-      "Neon‑lit veterinary lab, rain streaks on glass, holographic monitors, an owl wrapped in a towel rest",
-      "Soft neon glow on a cybernetic medical table, a close‑up of an owl's eyes, the towel's fibers shimme",
-      "Holographic neon displays flicker across a rain‑slick cyberpunk alley, the owl's silhouette reflecte",
-      "Futuristic cyberpunk skyline, intense cyan and magenta lights cutting through a heavy rainstorm, the",
-      "Robotic arm delicately draping a glowing micro‑fiber towel over a wide‑eyed owl inside a neon‑lit re",
-      "Macro view of synthetic textile fibers pulsing with magenta laser light, droplets of condensation on",
-      "Holographic vitals flickering cyan over a rain‑streaked window, a stressed owl silhouette in the bac",
-      "Cyber‑owl perched on a neon‑lit rooftop, magenta‑cyan data streams crackling around its wings, heavy",
-      "Glowing holographic countdown hovering above a dark, wet cyber‑punk alley, neon cyan puddles reflect",
-      "A cyber‑enhanced owl wrapped in a damp, neon‑lit synthetic towel, perched inside a subterranean vaul",
-      "Macro close‑up of dark synthetic fibers glowing magenta as micro‑currents ripple through water dropl",
-      "A sleek robotic hand delicately adjusts a glowing microfiber wrap around a calm owl on a metallic ex",
-      "Flickering holographic code streams cascade off rain‑slick glass windows of a futuristic lab, the ne",
-      "Wide shot of a solitary owl wrapped in a glowing towel perched on a wet rooftop, neon‑lit megastruct"
+      "Comic-book splash panel: a chrome-colored browser icon bursts open like a superhero's mask, neon-blu",
+      "Dramatic comic book style panel showing millions of glowing data streams flowing rapidly through a m",
+      "Vibrant graphic novel action shot of a high-tech digital shield blocking a swarm of glowing quantum ",
+      "Detailed comic book illustration of two glowing digital keys locking together inside a massive futur",
+      "Bold graphic novel closing shot of a glowing digital doorway opening into a mysterious high-tech cyb"
     ],
     "used_media_urls": [
-      "https://cdn.pixabay.com/video/2016/01/31/2026-153698659_medium.mp4",
-      "https://cdn.pixabay.com/video/2016/05/12/3149-166335997_medium.mp4",
-      "https://cdn.pixabay.com/video/2018/09/15/18244-290348856_medium.mp4",
-      "https://cdn.pixabay.com/video/2020/03/12/33577-397143942_medium.mp4",
-      "https://cdn.pixabay.com/video/2020/06/17/42420-431511648_medium.mp4",
-      "https://cdn.pixabay.com/video/2022/04/19/114431-701051146_medium.mp4",
-      "https://cdn.pixabay.com/video/2022/06/19/120765-724673340_medium.mp4",
-      "https://cdn.pixabay.com/video/2022/12/04/141606-777930540_medium.mp4",
-      "https://cdn.pixabay.com/video/2023/04/15/159021-818026286_medium.mp4",
-      "https://cdn.pixabay.com/video/2023/07/04/170063-842720159_medium.mp4"
+      "https://cdn.pixabay.com/video/2016/09/05/4941-181472380_medium.mp4",
+      "https://cdn.pixabay.com/video/2018/03/09/14907-259623341_medium.mp4",
+      "https://cdn.pixabay.com/video/2026/03/11/339631_medium.mp4",
+      "https://cdn.pixabay.com/video/2026/10/02/380338_medium.mp4"
     ],
-    "updated_utc": "2026-12-08",
-    "duration_preset": "short_45s",
-    "dialogue_mode": false,
-    "render_engine": "python",
-    "voice": "deep_male",
-    "theme": "Trending Science, Space & Untold Stories"
+    "updated_utc": "2026-12-09"
   },
-  "last_series_engine": "motion_story"
+  "last_series_engine": "ai_faceless"
 }

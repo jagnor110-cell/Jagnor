@@ -1,26 +1,15 @@
 {
   "engine": "clipping",
-  "source_mode": "motion_story",
-  "is_long_form": false,
-  "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 3/3)",
+  "source_mode": "ai_faceless",
+  "status": "APPROVAL_PENDING",
+  "source_url": "ai_faceless:Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 1/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "Owls in Towels: Viral Cutest Moment Ever (Part 3/3)",
+    "topic": "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 1/3)",
     "theme": "Trending Science, Space & Untold Stories",
-    "art_style": "cyberpunk",
+    "art_style": "comic_book",
     "voice": "deep_male",
     "character_desc": ""
-  },
-  "character": {
-    "name": "Dr. Kira Voss",
-    "archetype": "lead cyber-ornithologist",
-    "primary_hex": "#00F2FF",
-    "accent_hex": "#FF00FF",
-    "skin_hex": "#F5F5F5",
-    "aura_hex": "#8A2BE2",
-    "visual_world": "space"
   },
   "council_models_used": [
     "gemini-native",
@@ -30,43 +19,37 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Owls in Towels: Viral Cutest Moment Ever (Part 3/3): What if the towel isn’t just keeping the owl warm… but actually tuning into the city’s hidden frequency? Our data logs show the towel’s woven fibers absorb encrypted pulses at 0.42 GHz, turning each strand into a living antenna. Within minutes the owl enters a deep‑s",
-    "ending_line": "So, is the towel a silent receiver, or is the owl broadcasting a new kind of bio‑signal? Your theory could rewrite the next chapter.",
+    "recap": "Chrome just got a quantum-proof shield—and you've never seen it before. The world's most popular browser quietly upgraded its core security setup to protect your private web traffic. Instead of relying on older math alone, engineers added a powerful new post quantum algorithm layer.",
+    "ending_line": "How does this new math actually stop attacks? Follow for Part 2 tomorrow to see how.",
     "visual_prompts": [
-      "A cyber‑enhanced owl wrapped in a damp, neon‑lit synthetic towel, perched inside a subterranean vaul",
-      "Macro close‑up of dark synthetic fibers glowing magenta as micro‑currents ripple through water dropl",
-      "A sleek robotic hand delicately adjusts a glowing microfiber wrap around a calm owl on a metallic ex",
-      "Flickering holographic code streams cascade off rain‑slick glass windows of a futuristic lab, the ne",
-      "Wide shot of a solitary owl wrapped in a glowing towel perched on a wet rooftop, neon‑lit megastruct"
+      "Comic-book splash panel: a chrome-colored browser icon bursts open like a superhero's mask, neon-blu",
+      "Dramatic comic book style panel showing millions of glowing data streams flowing rapidly through a m",
+      "Vibrant graphic novel action shot of a high-tech digital shield blocking a swarm of glowing quantum ",
+      "Detailed comic book illustration of two glowing digital keys locking together inside a massive futur",
+      "Bold graphic novel closing shot of a glowing digital doorway opening into a mysterious high-tech cyb"
     ],
     "used_media_urls": [
-      "https://cdn.pixabay.com/video/2016/01/31/2026-153698659_medium.mp4",
-      "https://cdn.pixabay.com/video/2016/05/12/3149-166335997_medium.mp4",
-      "https://cdn.pixabay.com/video/2018/09/15/18244-290348856_medium.mp4",
-      "https://cdn.pixabay.com/video/2020/03/12/33577-397143942_medium.mp4",
-      "https://cdn.pixabay.com/video/2020/06/17/42420-431511648_medium.mp4",
-      "https://cdn.pixabay.com/video/2022/04/19/114431-701051146_medium.mp4",
-      "https://cdn.pixabay.com/video/2022/06/19/120765-724673340_medium.mp4",
-      "https://cdn.pixabay.com/video/2022/12/04/141606-777930540_medium.mp4",
-      "https://cdn.pixabay.com/video/2023/04/15/159021-818026286_medium.mp4",
-      "https://cdn.pixabay.com/video/2023/07/04/170063-842720159_medium.mp4"
+      "https://cdn.pixabay.com/video/2016/09/05/4941-181472380_medium.mp4",
+      "https://cdn.pixabay.com/video/2018/03/09/14907-259623341_medium.mp4",
+      "https://cdn.pixabay.com/video/2026/03/11/339631_medium.mp4",
+      "https://cdn.pixabay.com/video/2026/10/02/380338_medium.mp4"
     ]
   },
   "clips": [
     {
-      "clip_id": "story_01",
+      "clip_id": "faceless_01",
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 46.23,
-      "duration_sec": 46.23,
-      "mp4_path": "jobs/latest/out/story_owls_in_towels_viral_cut_202612081502.mp4",
-      "layout_mode": "motion_story_2d_9x16",
+      "end_sec": 34.73,
+      "duration_sec": 34.73,
+      "mp4_path": "jobs/latest/out/faceless_chrome_goes_post_quantum_202612090502.mp4",
+      "layout_mode": "ai_faceless_9x16",
       "qa_verified": true,
-      "yt_title": "Cyber Owl in Towel: Neon Signal Reveal | Part 3/3 #Shorts",
-      "ig_caption": "The cyber‑owl’s secret signal is finally decoded. 🌐✨ Dive into the neon lab, watch the towel pulse, and decide: is it listening or broadcasting? Drop your theory! #CyberScience #OwlsInTowels #UntoldTech #NeonOwl #DataTowel #CyberBio",
-      "hook_overlay": "WHEN A TOWEL BECOMES A DATA...",
-      "council_score": 9.7,
+      "yt_title": "Chrome's Quantum Shield Revealed! | Part 1/3 #Shorts",
+      "ig_caption": "🚀 Your favorite browser just went quantum‑proof! 👀 Swipe to discover the secret tech keeping your data safe from tomorrow's super‑computers. #QuantumSecurity #ChromeUpdate #TechExplained #ScienceShorts #QuantumComputing #DigitalPrivacy #FutureTech",
+      "hook_overlay": "QUANTUM SHIELD UNLOCKED",
+      "council_score": 9.6,
       "council_models_used": [
         "gemini-native",
         "groq-native",
@@ -74,30 +57,14 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:Owls in Towels: Viral Cutest Moment Ever (Part 3/3)",
-      "published_platforms": {
-        "youtube": "8jWMVT2LuBo"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "8jWMVT2LuBo"
-      }
+      "source_url": "ai_faceless:Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 1/3)"
     }
   ],
   "red_team_audit": {
     "stage": "post_build_manifest",
-    "engine": "motion_story",
+    "engine": "ai_faceless",
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1796742224,
-  "published_at": 1796742226,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "8jWMVT2LuBo"
-    }
-  ]
+  }
 }

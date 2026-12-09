@@ -1,8 +1,8 @@
 {
   "council_schedule": {
-    "preferred_slot": "morning",
+    "preferred_slot": "evening",
     "posts_per_day": 1,
-    "reason": "Fresh series launch in morning discovery window (9:00 AM IST)",
-    "updated_utc": "2026-12-08 15:02 UTC"
+    "reason": "Continuing active series 'Chrome Goes Post‑Quantum: New Hybrid Crypto Explained' in evening peak window (7:30 PM IST)",
+    "updated_utc": "2026-12-09 05:02 UTC"
   }
 }
