@@ -1,7 +1,8 @@
 {
-  "spend_date_utc": "2026-12-09",
+  "spend_date_utc": "2026-12-11",
   "processed_items": [
     "ai_faceless:chrome goes post‑quantum: new hybrid crypto explained (part 1/3):20261209",
+    "ai_faceless:chrome goes post‑quantum: new hybrid crypto explained (part 2/3):20261211",
     "ai_faceless:how deep is space actually is:20261121",
     "ai_faceless:revolutionary pill just c:20261122",
     "motion_story:anthropic and openai reveal breakthrough crypto tech:20261206",
@@ -436,6 +437,16 @@
         "topic": "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 1/3)",
         "mp4_path": "jobs/latest/out/faceless_chrome_goes_post_quantum_202612090502.mp4"
       }
+    },
+    {
+      "timestamp": 1797003304,
+      "engine": "ai_faceless",
+      "item_key": "ai_faceless:chrome goes post‑quantum: new hybrid crypto explained (part 2/3):20261211",
+      "cost_usd": 0.12,
+      "summary": {
+        "topic": "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 2/3)",
+        "mp4_path": "jobs/latest/out/faceless_chrome_goes_post_quantum_202612111534.mp4"
+      }
     }
   ],
   "completed_series_topics": [
@@ -450,7 +461,7 @@
     "engine": "ai_faceless",
     "base_topic": "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained",
     "fact_brief": "Chrome switched config signing from P-256 to hybrid post-quantum MLDSA and P-256.",
-    "day": 1,
+    "day": 2,
     "max_days": 3,
     "art_style": "comic_book",
     "series_index": 5,
@@ -459,6 +470,11 @@
         "part": 1,
         "recap": "Chrome just got a quantum-proof shield—and you've never seen it before. The world's most popular browser quietly upgraded its core security setup to protect your private web traffic. Instead of relying on older math alone, engineers added a powerful new post quantum algorithm layer.",
         "ending_line": "How does this new math actually stop attacks? Follow for Part 2 tomorrow to see how."
+      },
+      {
+        "part": 2,
+        "recap": "Chrome just slipped on a secret quantum shield—what’s it protecting? This dual‑algorithm design fuses classic encryption with new quantum‑resistant math, keeping your web traffic safe from future quantum attacks. Using two algorithms means if one fails, the other instantly secures your connection.",
+        "ending_line": "When quantum computers attack this dual barrier, the showdown begins—stay tuned for Part 3."
       }
     ],
     "used_visual_prompts": [
@@ -466,15 +482,25 @@
       "Dramatic comic book style panel showing millions of glowing data streams flowing rapidly through a m",
       "Vibrant graphic novel action shot of a high-tech digital shield blocking a swarm of glowing quantum ",
       "Detailed comic book illustration of two glowing digital keys locking together inside a massive futur",
-      "Bold graphic novel closing shot of a glowing digital doorway opening into a mysterious high-tech cyb"
+      "Bold graphic novel closing shot of a glowing digital doorway opening into a mysterious high-tech cyb",
+      "Comic‑book panel: the Chrome morphs into a glowing high‑tech shield that cracks open a swirling vort",
+      "Vibrant graphic‑novel action shot of two digital shields merging into an impenetrable energy barrier",
+      "Detailed comic‑book illustration of a dual‑core mechanical engine spinning with glowing energy, dram",
+      "Dramatic graphic‑novel panel of millions of glowing data nodes pulsing across a dark grid, vibrant h",
+      "Bold graphic‑novel closing shot of a mysterious glowing cybernetic portal pulsing with intense white"
     ],
     "used_media_urls": [
       "https://cdn.pixabay.com/video/2016/09/05/4941-181472380_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/09/21/5497-184226939_medium.mp4",
+      "https://cdn.pixabay.com/video/2017/09/15/12006-234530264_medium.mp4",
       "https://cdn.pixabay.com/video/2018/03/09/14907-259623341_medium.mp4",
+      "https://cdn.pixabay.com/video/2022/09/21/132081-752283582_medium.mp4",
+      "https://cdn.pixabay.com/video/2024/02/23/201735-916310640_medium.mp4",
+      "https://cdn.pixabay.com/video/2024/09/27/233599_medium.mp4",
       "https://cdn.pixabay.com/video/2026/03/11/339631_medium.mp4",
       "https://cdn.pixabay.com/video/2026/10/02/380338_medium.mp4"
     ],
-    "updated_utc": "2026-12-09"
+    "updated_utc": "2026-12-11"
   },
   "last_series_engine": "ai_faceless"
 }
