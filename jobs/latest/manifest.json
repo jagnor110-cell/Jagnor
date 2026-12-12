@@ -1,7 +1,7 @@
 {
   "engine": "clipping",
   "source_mode": "ai_faceless",
-  "status": "APPROVAL_PENDING",
+  "status": "PUBLISHED",
   "source_url": "ai_faceless:Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 3/3)",
   "language": "English",
   "settings_applied": {
@@ -67,7 +67,15 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "ai_faceless:Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 3/3)"
+      "source_url": "ai_faceless:Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 3/3)",
+      "published_platforms": {
+        "youtube": "tpfhlaxMfyk"
+      },
+      "published": true,
+      "receipt": {
+        "clip_id": "faceless_01",
+        "youtube": "tpfhlaxMfyk"
+      }
     }
   ],
   "red_team_audit": {
@@ -76,5 +84,13 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  }
+  },
+  "approved_at": 1797087834,
+  "published_at": 1797087836,
+  "published_receipts": [
+    {
+      "clip_id": "faceless_01",
+      "youtube": "tpfhlaxMfyk"
+    }
+  ]
 }
