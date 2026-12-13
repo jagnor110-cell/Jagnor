@@ -1,15 +1,26 @@
 {
   "engine": "clipping",
-  "source_mode": "ai_faceless",
-  "status": "PUBLISHED",
-  "source_url": "ai_faceless:Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 3/3)",
+  "source_mode": "motion_story",
+  "is_long_form": false,
+  "target_duration_sec": 45,
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 1/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 3/3)",
+    "topic": "AI Claims Proof of Extended Riemann Hypothesis (Part 1/3)",
     "theme": "Trending Science, Space & Untold Stories",
-    "art_style": "comic_book",
+    "art_style": "oil_painting",
     "voice": "deep_male",
     "character_desc": ""
+  },
+  "character": {
+    "name": "Alex Morgan",
+    "archetype": "inquisitive host",
+    "primary_hex": "#1a1a2e",
+    "accent_hex": "#e94560",
+    "skin_hex": "#f5d7c0",
+    "aura_hex": "#4a90e2",
+    "visual_world": "space"
   },
   "council_models_used": [
     "gemini-native",
@@ -19,47 +30,38 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "Chrome post-quantum hybrid crypto faces its first real test, and the strangest twist begins now. Chrome switched its config signing from P-256 to a hybrid MLDSA and P-256 lock. If quantum beams shatter the old lock, the new MLDSA half still protects Chrome settings.",
-    "ending_line": "Comment below: will quantum computers crack old encryption before the rest of the web upgrades?",
+    "recap": "What if a single algorithm just cracked the Extended Riemann Hypothesis – the most stubborn millennium-level puzzle in mathematics? Levent Alpoge fed Anthropic's Claude a cascade of formal symbols, letting the AI weave a full-length proof from raw number theory. Nov 2026 – the proof drops. Within hours, the global math",
+    "ending_line": "Even the creators admit: the proof is a black-box they can't fully read. Will we ever decode its logic?",
     "visual_prompts": [
-      "A colossal crystalline quantum machine firing jagged violet lightning bolts toward a sleek steel vau",
-      "Inside a vast clockwork chamber, a gloved hand pulls a heavy brass lever as twin armored steel gears",
-      "A jagged golden padlock shattering into flying sparks under a red laser beam while a solid obsidian ",
-      "A massive crowd of city commuters holding glowing smartphones stands beneath a towering half-built s",
-      "A lone researcher in a dark observatory watching two giant glowing hourglasses racing side by side a"
+      "Oil painting of a lone mathematician in a dim, vaulted study, a single oil-lamp casting a halo of li",
+      "Oil painting of an ethereal, neon-blue stream of symbols spilling from a heavy oak desk onto parchme",
+      "Oil painting of a storm-lit window framing a night sky streaked with electric indigo; a single parch",
+      "Oil painting of towering stone pillars (representing millions of lines) crumbling into a single poli",
+      "Oil painting of an open, ancient tome on a dark mahogany table, its pages glowing with indecipherabl"
     ],
     "used_media_urls": [
-      "https://cdn.pixabay.com/video/2016/09/05/4941-181472380_medium.mp4",
-      "https://cdn.pixabay.com/video/2016/09/21/5497-184226939_medium.mp4",
-      "https://cdn.pixabay.com/video/2017/01/15/7374-199627560_medium.mp4",
-      "https://cdn.pixabay.com/video/2017/09/15/12006-234530264_medium.mp4",
-      "https://cdn.pixabay.com/video/2018/03/09/14907-259623341_medium.mp4",
-      "https://cdn.pixabay.com/video/2018/05/11/16160-269534741_medium.mp4",
-      "https://cdn.pixabay.com/video/2019/03/04/21782-321298091_medium.mp4",
-      "https://cdn.pixabay.com/video/2020/11/07/55389-500762756_medium.mp4",
-      "https://cdn.pixabay.com/video/2022/09/21/132081-752283582_medium.mp4",
-      "https://cdn.pixabay.com/video/2024/02/23/201735-916310640_medium.mp4",
-      "https://cdn.pixabay.com/video/2024/06/17/217070_medium.mp4",
-      "https://cdn.pixabay.com/video/2024/09/27/233599_medium.mp4",
-      "https://cdn.pixabay.com/video/2026/03/11/339631_medium.mp4",
-      "https://cdn.pixabay.com/video/2026/10/02/380338_medium.mp4"
+      "https://cdn.pixabay.com/video/2016/07/07/3735-173719892_medium.mp4",
+      "https://cdn.pixabay.com/video/2019/03/18/22070-325253460_medium.mp4",
+      "https://cdn.pixabay.com/video/2020/06/27/43238-435970498_medium.mp4",
+      "https://cdn.pixabay.com/video/2023/08/13/175887-854230234_medium.mp4",
+      "https://cdn.pixabay.com/video/2024/03/15/204243-923909579_medium.mp4"
     ]
   },
   "clips": [
     {
-      "clip_id": "faceless_01",
+      "clip_id": "story_01",
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 37.34,
-      "duration_sec": 37.34,
-      "mp4_path": "jobs/latest/out/faceless_chrome_goes_post_quantum_202612121502.mp4",
-      "layout_mode": "ai_faceless_9x16",
+      "end_sec": 45.19,
+      "duration_sec": 45.19,
+      "mp4_path": "jobs/latest/out/story_ai_claims_proof_of_exten_202612130539.mp4",
+      "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "Chrome Quantum Shield vs. Quantum Cannon | Part 3/3 #Shorts",
-      "ig_caption": "🚨 Chrome just went *post-quantum*—and the first test looks insane! ⚡️💥 Can a single quantum blast break the new hybrid crypto? Drop your theories below 👇 #QuantumSecurity #CryptoFuture #ComicBookStyle #TechThrills #QuantumComics #TechArt #ViralShorts",
-      "hook_overlay": "QUANTUM LOCKDOWN STARTS NOW",
-      "council_score": 9.6,
+      "yt_title": "AI Proof of Riemann Hypothesis | Part 1/3 #Shorts",
+      "ig_caption": "🚀 An AI-driven proof of the Extended Riemann Hypothesis just landed. Can we even read it? 🔍 Swipe ➡️ for the first chapter of this mind-blowing saga. #MathMystery #AI #ScienceStory #Riemann #FormalVerification #AIResearch",
+      "hook_overlay": "WHAT IF A MACHINE JUST SOLVED A...",
+      "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
         "groq-native",
@@ -67,30 +69,14 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "ai_faceless:Chrome Goes Post‑Quantum: New Hybrid Crypto Explained (Part 3/3)",
-      "published_platforms": {
-        "youtube": "tpfhlaxMfyk"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "faceless_01",
-        "youtube": "tpfhlaxMfyk"
-      }
+      "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 1/3)"
     }
   ],
   "red_team_audit": {
     "stage": "post_build_manifest",
-    "engine": "ai_faceless",
+    "engine": "motion_story",
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1797087834,
-  "published_at": 1797087836,
-  "published_receipts": [
-    {
-      "clip_id": "faceless_01",
-      "youtube": "tpfhlaxMfyk"
-    }
-  ]
+  }
 }
