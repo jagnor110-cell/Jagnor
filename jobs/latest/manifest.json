@@ -3,23 +3,23 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 1/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "AI Claims Proof of Extended Riemann Hypothesis (Part 1/3)",
+    "topic": "AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
     "theme": "Trending Science, Space & Untold Stories",
     "art_style": "oil_painting",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Alex Morgan",
-    "archetype": "inquisitive host",
+    "name": "Host",
+    "archetype": "curiosity-driven host",
     "primary_hex": "#1a1a2e",
     "accent_hex": "#e94560",
-    "skin_hex": "#f5d7c0",
-    "aura_hex": "#4a90e2",
+    "skin_hex": "#f5d0a9",
+    "aura_hex": "#0f3460",
     "visual_world": "space"
   },
   "council_models_used": [
@@ -30,20 +30,24 @@
   ],
   "script_source": "ai",
   "episode_continuity": {
-    "recap": "What if a single algorithm just cracked the Extended Riemann Hypothesis – the most stubborn millennium-level puzzle in mathematics? Levent Alpoge fed Anthropic's Claude a cascade of formal symbols, letting the AI weave a full-length proof from raw number theory. Nov 2026 – the proof drops. Within hours, the global math",
-    "ending_line": "Even the creators admit: the proof is a black-box they can't fully read. Will we ever decode its logic?",
+    "recap": "What if a machine could finally crack the Riemann Hypothesis? OpenAI's AI just delivered a computer-checked proof of the Extended Riemann Hypothesis - and the first lean-verification already passed. Seventeen million lines of verified code now back the claim, stitching together centuries-old number theory with modern f",
+    "ending_line": "Will mathematicians ever catch up, or has AI turned pure math into a spectator sport? Drop your thoughts below - Part Three will reveal what comes next.",
     "visual_prompts": [
-      "Oil painting of a lone mathematician in a dim, vaulted study, a single oil-lamp casting a halo of li",
-      "Oil painting of an ethereal, neon-blue stream of symbols spilling from a heavy oak desk onto parchme",
-      "Oil painting of a storm-lit window framing a night sky streaked with electric indigo; a single parch",
-      "Oil painting of towering stone pillars (representing millions of lines) crumbling into a single poli",
-      "Oil painting of an open, ancient tome on a dark mahogany table, its pages glowing with indecipherabl"
+      "Oil painting of a colossal, candle-lit cathedral vault where ancient parchment scrolls cascade like ",
+      "Oil painting of a glowing river of binary code flowing over a bronze astrolabe on a velvet drape, ch",
+      "Oil painting of an old brass compass spinning over an open leather-bound journal filled with dense e",
+      "Oil painting of a massive stone-like monolith cracked open, electric blue data streams spilling out ",
+      "Oil painting of a heavy wooden door swinging open at the end of a dark hallway, brilliant golden lig"
     ],
     "used_media_urls": [
+      "https://cdn.pixabay.com/video/2016/02/15/2176-155747466_medium.mp4",
       "https://cdn.pixabay.com/video/2016/07/07/3735-173719892_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/09/21/5364-183788428_medium.mp4",
       "https://cdn.pixabay.com/video/2019/03/18/22070-325253460_medium.mp4",
       "https://cdn.pixabay.com/video/2020/06/27/43238-435970498_medium.mp4",
+      "https://cdn.pixabay.com/video/2020/12/15/59291-492700392_medium.mp4",
       "https://cdn.pixabay.com/video/2023/08/13/175887-854230234_medium.mp4",
+      "https://cdn.pixabay.com/video/2023/08/14/176024-854496277_medium.mp4",
       "https://cdn.pixabay.com/video/2024/03/15/204243-923909579_medium.mp4"
     ]
   },
@@ -53,14 +57,14 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 45.19,
-      "duration_sec": 45.19,
-      "mp4_path": "jobs/latest/out/story_ai_claims_proof_of_exten_202612130539.mp4",
+      "end_sec": 53.3,
+      "duration_sec": 53.3,
+      "mp4_path": "jobs/latest/out/story_ai_claims_proof_of_exten_202612141602.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "AI Proof of Riemann Hypothesis | Part 1/3 #Shorts",
-      "ig_caption": "🚀 An AI-driven proof of the Extended Riemann Hypothesis just landed. Can we even read it? 🔍 Swipe ➡️ for the first chapter of this mind-blowing saga. #MathMystery #AI #ScienceStory #Riemann #FormalVerification #AIResearch",
-      "hook_overlay": "WHAT IF A MACHINE JUST SOLVED A...",
+      "yt_title": "AI proves Riemann Hypothesis in 60s | Part 2/3 #Shorts",
+      "ig_caption": "🚀 AI just handed us a computer-checked proof of the Extended Riemann Hypothesis. 17 M lines of code, a Weil-to-integers bridge, and a digital monolith no human has fully read yet. 🤯\n\nWill we ever decode it, or is math becoming a spectator sport? 👀\n\n🔔 Follow for Part 3 - the next chapter in the AI-math saga! #AI #RiemannHypothesis #MathHistory #ScienceTrending #UntoldStories #ProofVerification #NumberTheory #AIResearch",
+      "hook_overlay": "CAN A MACHINE FINALLY SOLVE THE...",
       "council_score": 9.7,
       "council_models_used": [
         "gemini-native",
@@ -69,15 +73,7 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 1/3)",
-      "published_platforms": {
-        "youtube": "-XVNuR648i8"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "-XVNuR648i8"
-      }
+      "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)"
     }
   ],
   "red_team_audit": {
@@ -86,13 +82,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1797140449,
-  "published_at": 1797140451,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "-XVNuR648i8"
-    }
-  ]
+  }
 }

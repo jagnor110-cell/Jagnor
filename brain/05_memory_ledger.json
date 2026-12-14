@@ -1,5 +1,5 @@
 {
-  "spend_date_utc": "2026-12-13",
+  "spend_date_utc": "2026-12-14",
   "processed_items": [
     "ai_faceless:chrome goes post‑quantum: new hybrid crypto explained (part 1/3):20261209",
     "ai_faceless:chrome goes post‑quantum: new hybrid crypto explained (part 2/3):20261211",
@@ -7,6 +7,7 @@
     "ai_faceless:how deep is space actually is:20261121",
     "ai_faceless:revolutionary pill just c:20261122",
     "motion_story:ai claims proof of extended riemann hypothesis (part 1/3):20261213",
+    "motion_story:ai claims proof of extended riemann hypothesis (part 2/3):20261214",
     "motion_story:anthropic and openai reveal breakthrough crypto tech:20261206",
     "motion_story:east coast thanksgiving storm: rain, wind, travel chaos (part 1/3):20261127",
     "motion_story:east coast thanksgiving storm: rain, wind, travel chaos (part 2/3):20261128",
@@ -488,6 +489,17 @@
         "character": "Alex Morgan",
         "mp4_path": "jobs/latest/out/story_ai_claims_proof_of_exten_202612130539.mp4"
       }
+    },
+    {
+      "timestamp": 1797264197,
+      "engine": "motion_story",
+      "item_key": "motion_story:ai claims proof of extended riemann hypothesis (part 2/3):20261214",
+      "cost_usd": 0.1,
+      "summary": {
+        "topic": "AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
+        "character": "Host",
+        "mp4_path": "jobs/latest/out/story_ai_claims_proof_of_exten_202612141602.mp4"
+      }
     }
   ],
   "completed_series_topics": [
@@ -503,7 +515,7 @@
     "engine": "motion_story",
     "base_topic": "AI Claims Proof of Extended Riemann Hypothesis",
     "fact_brief": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks.",
-    "day": 1,
+    "day": 2,
     "max_days": 3,
     "art_style": "oil_painting",
     "series_index": 6,
@@ -512,6 +524,11 @@
         "part": 1,
         "recap": "What if a single algorithm just cracked the Extended Riemann Hypothesis – the most stubborn millennium-level puzzle in mathematics? Levent Alpoge fed Anthropic's Claude a cascade of formal symbols, letting the AI weave a full-length proof from raw number theory. Nov 2026 – the proof drops. Within hours, the global math",
         "ending_line": "Even the creators admit: the proof is a black-box they can't fully read. Will we ever decode its logic?"
+      },
+      {
+        "part": 2,
+        "recap": "What if a machine could finally crack the Riemann Hypothesis? OpenAI's AI just delivered a computer-checked proof of the Extended Riemann Hypothesis - and the first lean-verification already passed. Seventeen million lines of verified code now back the claim, stitching together centuries-old number theory with modern f",
+        "ending_line": "Will mathematicians ever catch up, or has AI turned pure math into a spectator sport? Drop your thoughts below - Part Three will reveal what comes next."
       }
     ],
     "used_visual_prompts": [
@@ -519,16 +536,25 @@
       "Oil painting of an ethereal, neon-blue stream of symbols spilling from a heavy oak desk onto parchme",
       "Oil painting of a storm-lit window framing a night sky streaked with electric indigo; a single parch",
       "Oil painting of towering stone pillars (representing millions of lines) crumbling into a single poli",
-      "Oil painting of an open, ancient tome on a dark mahogany table, its pages glowing with indecipherabl"
+      "Oil painting of an open, ancient tome on a dark mahogany table, its pages glowing with indecipherabl",
+      "Oil painting of a colossal, candle-lit cathedral vault where ancient parchment scrolls cascade like ",
+      "Oil painting of a glowing river of binary code flowing over a bronze astrolabe on a velvet drape, ch",
+      "Oil painting of an old brass compass spinning over an open leather-bound journal filled with dense e",
+      "Oil painting of a massive stone-like monolith cracked open, electric blue data streams spilling out ",
+      "Oil painting of a heavy wooden door swinging open at the end of a dark hallway, brilliant golden lig"
     ],
     "used_media_urls": [
+      "https://cdn.pixabay.com/video/2016/02/15/2176-155747466_medium.mp4",
       "https://cdn.pixabay.com/video/2016/07/07/3735-173719892_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/09/21/5364-183788428_medium.mp4",
       "https://cdn.pixabay.com/video/2019/03/18/22070-325253460_medium.mp4",
       "https://cdn.pixabay.com/video/2020/06/27/43238-435970498_medium.mp4",
+      "https://cdn.pixabay.com/video/2020/12/15/59291-492700392_medium.mp4",
       "https://cdn.pixabay.com/video/2023/08/13/175887-854230234_medium.mp4",
+      "https://cdn.pixabay.com/video/2023/08/14/176024-854496277_medium.mp4",
       "https://cdn.pixabay.com/video/2024/03/15/204243-923909579_medium.mp4"
     ],
-    "updated_utc": "2026-12-13",
+    "updated_utc": "2026-12-14",
     "duration_preset": "short_45s",
     "dialogue_mode": false,
     "render_engine": "python",
