@@ -3,7 +3,7 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "APPROVAL_PENDING",
+  "status": "PUBLISHED",
   "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
   "language": "English",
   "settings_applied": {
@@ -73,7 +73,15 @@
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)"
+      "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
+      "published_platforms": {
+        "youtube": "G90bGNBeRbk"
+      },
+      "published": true,
+      "receipt": {
+        "clip_id": "story_01",
+        "youtube": "G90bGNBeRbk"
+      }
     }
   ],
   "red_team_audit": {
@@ -82,5 +90,13 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  }
+  },
+  "approved_at": 1797264255,
+  "published_at": 1797264257,
+  "published_receipts": [
+    {
+      "clip_id": "story_01",
+      "youtube": "G90bGNBeRbk"
+    }
+  ]
 }
