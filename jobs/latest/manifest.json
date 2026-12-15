@@ -3,46 +3,48 @@
   "source_mode": "motion_story",
   "is_long_form": false,
   "target_duration_sec": 45,
-  "status": "PUBLISHED",
-  "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
+  "status": "APPROVAL_PENDING",
+  "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 3/3)",
   "language": "English",
   "settings_applied": {
-    "topic": "AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
+    "topic": "AI Claims Proof of Extended Riemann Hypothesis (Part 3/3)",
     "theme": "Trending Science, Space & Untold Stories",
     "art_style": "oil_painting",
     "voice": "deep_male",
     "character_desc": ""
   },
   "character": {
-    "name": "Host",
-    "archetype": "curiosity-driven host",
-    "primary_hex": "#1a1a2e",
-    "accent_hex": "#e94560",
-    "skin_hex": "#f5d0a9",
-    "aura_hex": "#0f3460",
+    "name": "AI Claims Proof of Exten",
+    "archetype": "hero",
+    "primary_hex": "#583BC8",
+    "accent_hex": "#F58750",
+    "skin_hex": "#8D5524",
+    "aura_hex": "#37A3F8",
     "visual_world": "space"
   },
   "council_models_used": [
-    "gemini-native",
-    "groq-native",
-    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
     "openrouter:openrouter/free"
   ],
-  "script_source": "ai",
+  "script_source": "fact_brief",
   "episode_continuity": {
-    "recap": "What if a machine could finally crack the Riemann Hypothesis? OpenAI's AI just delivered a computer-checked proof of the Extended Riemann Hypothesis - and the first lean-verification already passed. Seventeen million lines of verified code now back the claim, stitching together centuries-old number theory with modern f",
-    "ending_line": "Will mathematicians ever catch up, or has AI turned pure math into a spectator sport? Drop your thoughts below - Part Three will reveal what comes next.",
+    "recap": "3-Day Series Part 3/3 on 'AI Claims Proof of Extended Riemann Hypothesis'. Deliver the finale with a COMPLETELY DIFFERENT angle from Parts 1 & 2: focus on the strangest consequence, unsolved mystery, or what happens next, ending with a strong comment question. Include 'Part 3/3' in the YouTube Shorts title.",
+    "ending_line": "What is your take on AI Claims Proof of Extended Riemann Hypothesis (Part 3/3)? Share it in the comments.",
     "visual_prompts": [
-      "Oil painting of a colossal, candle-lit cathedral vault where ancient parchment scrolls cascade like ",
-      "Oil painting of a glowing river of binary code flowing over a bronze astrolabe on a velvet drape, ch",
-      "Oil painting of an old brass compass spinning over an open leather-bound journal filled with dense e",
-      "Oil painting of a massive stone-like monolith cracked open, electric blue data streams spilling out ",
-      "Oil painting of a heavy wooden door swinging open at the end of a dark hallway, brilliant golden lig"
+      "dramatic opening visual of AI Claims Proof of Extended Riemann Hypothesis (Part 3/3), Trending Scien",
+      "clear establishing view of AI Claims Proof of Extended Riemann Hypothesis (Part 3/3), Trending Scien",
+      "dynamic moment of change of AI Claims Proof of Extended Riemann Hypothesis (Part 3/3), Trending Scie",
+      "detailed close-up of AI Claims Proof of Extended Riemann Hypothesis (Part 3/3), Trending Science, Sp",
+      "wide closing shot of AI Claims Proof of Extended Riemann Hypothesis (Part 3/3), Trending Science, Sp"
     ],
     "used_media_urls": [
+      "https://cdn.pixabay.com/video/2015/08/10/236-135863777_medium.mp4",
       "https://cdn.pixabay.com/video/2016/02/15/2176-155747466_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/03/31/2619-865412755_medium.mp4",
       "https://cdn.pixabay.com/video/2016/07/07/3735-173719892_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/09/06/4968-181688475_medium.mp4",
       "https://cdn.pixabay.com/video/2016/09/21/5364-183788428_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/10/21/6044-188286505_medium.mp4",
+      "https://cdn.pixabay.com/video/2016/12/16/6797-196071980_medium.mp4",
       "https://cdn.pixabay.com/video/2019/03/18/22070-325253460_medium.mp4",
       "https://cdn.pixabay.com/video/2020/06/27/43238-435970498_medium.mp4",
       "https://cdn.pixabay.com/video/2020/12/15/59291-492700392_medium.mp4",
@@ -57,31 +59,20 @@
       "start_segment_id": 0,
       "end_segment_id": 4,
       "start_sec": 0.0,
-      "end_sec": 53.3,
-      "duration_sec": 53.3,
-      "mp4_path": "jobs/latest/out/story_ai_claims_proof_of_exten_202612141602.mp4",
+      "end_sec": 40.45,
+      "duration_sec": 40.45,
+      "mp4_path": "jobs/latest/out/story_ai_claims_proof_of_exten_202612151550.mp4",
       "layout_mode": "motion_story_2d_9x16",
       "qa_verified": true,
-      "yt_title": "AI proves Riemann Hypothesis in 60s | Part 2/3 #Shorts",
-      "ig_caption": "🚀 AI just handed us a computer-checked proof of the Extended Riemann Hypothesis. 17 M lines of code, a Weil-to-integers bridge, and a digital monolith no human has fully read yet. 🤯\n\nWill we ever decode it, or is math becoming a spectator sport? 👀\n\n🔔 Follow for Part 3 - the next chapter in the AI-math saga! #AI #RiemannHypothesis #MathHistory #ScienceTrending #UntoldStories #ProofVerification #NumberTheory #AIResearch",
-      "hook_overlay": "CAN A MACHINE FINALLY SOLVE THE...",
+      "yt_title": "AI Claims Proof of Extended Riemann Hypothesis ( | Part 3/3 #Shorts",
+      "ig_caption": "AI Claims Proof of Extended Riemann Hypothesis (Part 3/3) — the story in 30 seconds. Tell us your thoughts! #Shorts",
+      "hook_overlay": "AI CLAIMS PROOF OF EXTENDED RIEMANN...",
       "council_score": 9.7,
       "council_models_used": [
-        "gemini-native",
-        "groq-native",
-        "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "openrouter:openrouter/free"
       ],
       "contains_synthetic_media": true,
-      "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 2/3)",
-      "published_platforms": {
-        "youtube": "G90bGNBeRbk"
-      },
-      "published": true,
-      "receipt": {
-        "clip_id": "story_01",
-        "youtube": "G90bGNBeRbk"
-      }
+      "source_url": "motion_story:AI Claims Proof of Extended Riemann Hypothesis (Part 3/3)"
     }
   ],
   "red_team_audit": {
@@ -90,13 +81,5 @@
     "verdict": "PASS",
     "issues_found": [],
     "fixes_applied": []
-  },
-  "approved_at": 1797264255,
-  "published_at": 1797264257,
-  "published_receipts": [
-    {
-      "clip_id": "story_01",
-      "youtube": "G90bGNBeRbk"
-    }
-  ]
+  }
 }
