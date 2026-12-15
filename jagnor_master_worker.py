@@ -1396,17 +1396,10 @@ class VisualDirectorRobot:
         target_size: tuple[int, int] = (1080, 1920),
     ) -> str:
         """
-        Unified Pixabay + Pollinations Visual Studio (governed by AICouncil):
-        1) Tries Pixabay Real-Motion HD Video (graded with `art_style`) -> returns 'video'.
-        2) Falls back seamlessly to Pollinations Custom AI Art -> OpenRouter/HF -> Pixabay HD Portrait Photo
-           into `out_img` -> returns 'image'.
+        Unified Visual Studio (governed by AICouncil) — Scene-Accurate AI Art FIRST:
+        Generates custom scene-matched AI art (Pollinations -> HF FLUX) with locked art_style so visuals
+        always match the exact narration (never random off-topic Pixabay stock video).
         """
-        if cls.produce_scene_video(
-            stock_keywords, out_mp4, dur, wav_p,
-            scene_num=scene_num, art_style=art_style, used_urls=used_urls,
-            topic=topic, theme=theme, target_size=target_size,
-        ):
-            return "video"
         _fetch_free_ai_scene_image(
             visual_prompt,
             out_img,
@@ -3516,7 +3509,7 @@ def run_digital_product_engine(
         else:
             safe_title = html.escape(product_title)
             safe_sub = html.escape(copy_spec["subtitle"])
-            bg_c, acc_c, _ = VisualDirectorRobot.select_slide_palette(product_title)
+            _, acc_c, _ = VisualDirectorRobot.select_slide_palette(product_title)
             acc_hex = f"#{acc_c[0]:02x}{acc_c[1]:02x}{acc_c[2]:02x}"
 
             # 1. Amazon KDP / Print-Ready 5-Chapter eBook (Markdown + Print-Ready HTML)
@@ -5749,12 +5742,12 @@ def _fetch_free_ai_scene_image(
 
 
 VOICE_PRESETS: dict[str, tuple[str, str, str]] = {
-    # preset_name: (edge_tts_voice, rate, pitch)
-    "original": ("en-US-ChristopherNeural", "+0%", "+0Hz"),
-    "deep_male": ("en-US-ChristopherNeural", "-6%", "-14Hz"),
-    "serious_male": ("en-GB-RyanNeural", "-4%", "-6Hz"),
-    "mysterious_male": ("en-US-SteffanNeural", "-12%", "-10Hz"),
-    "happy_male": ("en-US-BrianNeural", "+8%", "+4Hz"),
+    # preset_name: (edge_tts_voice, rate, pitch) — crisp, natural Shorts storytelling pace
+    "original": ("en-US-AndrewNeural", "+6%", "+0Hz"),
+    "deep_male": ("en-US-AndrewNeural", "+5%", "-2Hz"),
+    "serious_male": ("en-US-BrianNeural", "+6%", "+0Hz"),
+    "mysterious_male": ("en-US-SteffanNeural", "+4%", "-2Hz"),
+    "happy_male": ("en-US-BrianNeural", "+9%", "+2Hz"),
     "indian_storyteller_male": ("en-IN-PrabhatNeural", "-3%", "-4Hz"),
     "deep_female": ("en-US-AriaNeural", "-6%", "-10Hz"),
     "serious_female": ("en-GB-SoniaNeural", "-4%", "-4Hz"),
@@ -7371,7 +7364,7 @@ def _scaffold_hyperframes_project(studio_dir: Path, props: dict[str, Any]) -> Pa
 
     clips_html: list[str] = []
     cur_s = 0.0
-    for idx, sc in enumerate(scenes):
+    for sc in scenes:
         dur = max(1.0, float(sc.get("durationSec") or 5.0))
         top_lbl = html.escape(str(sc.get("topLabel") or "STORY").upper())
         narr = html.escape(str(sc.get("narration") or ""))
@@ -7603,31 +7596,24 @@ def run_motion_story_engine(
             else:
                 remotion_bgs.append(None)
         else:
-            used_live_vid = False
-            if not dialogue_mode and (art_style or "").lower() != "editorial_mascot":
-                live_kw = str(sc.get("stock_keywords") or f"{theme} {topic}")
-                used_live_vid = VisualDirectorRobot.produce_scene_video(
-                    live_kw, clip_p, dur, wav_p, scene_num=idx,
-                    art_style=art_style, used_urls=used_media_urls, topic=topic, theme=theme, target_size=target_sz,
-                )
-            if not used_live_vid:
-                _render_motion_story_scene(
-                    sc,
-                    character,
-                    idx - 1,
-                    dur,
-                    wav_p,
-                    clip_p,
-                    fps=render_fps,
-                    art_style=art_style,
-                    tmp_dir=scene_dir,
-                    topic=topic,
-                    theme=theme,
-                    character_desc=character_desc,
-                    used_urls=used_media_urls,
-                    canvas_size=target_sz,
-                    dialogue_mode=dialogue_mode,
-                )
+            # Always render custom scene-matched AI art with smooth Ken Burns motion (no off-topic Pixabay stock clips)
+            _render_motion_story_scene(
+                sc,
+                character,
+                idx - 1,
+                dur,
+                wav_p,
+                clip_p,
+                fps=render_fps,
+                art_style=art_style,
+                tmp_dir=scene_dir,
+                topic=topic,
+                theme=theme,
+                character_desc=character_desc,
+                used_urls=used_media_urls,
+                canvas_size=target_sz,
+                dialogue_mode=dialogue_mode,
+            )
             scene_mp4s.append(clip_p)
 
         raw_words = [w for w in narration.split() if w.strip()]
@@ -7955,29 +7941,31 @@ def _fetch_live_trending_items(max_items: int = 18) -> list[tuple[str, str]]:
         except Exception as exc:
             log.debug("Trend RSS skipped (%s): %s", u, exc)
 
-    try:
-        req = urllib.request.Request(
-            "https://hacker-news.firebaseio.com/v0/topstories.json",
-            headers={"User-Agent": "JagnorTrendScout/2.0"},
-        )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            ids = json.loads(resp.read().decode("utf-8"))[:6]
-        for sid in ids:
-            try:
-                sreq = urllib.request.Request(
-                    f"https://hacker-news.firebaseio.com/v0/item/{sid}.json",
-                    headers={"User-Agent": "JagnorTrendScout/2.0"},
-                )
-                with urllib.request.urlopen(sreq, timeout=8) as sresp:
-                    item = json.loads(sresp.read().decode("utf-8"))
-                t = " ".join(str(item.get("title") or "").split()).strip()
-                if len(t) >= 8 and t not in seen:
-                    seen.add(t)
-                    items.append((t, ""))
-            except Exception:
-                continue
-    except Exception as exc:
-        log.debug("Hacker News trend fetch skipped: %s", exc)
+    curiosity_rss = [
+        "https://www.sciencedaily.com/rss/top/science.xml",
+        "https://www.sciencedaily.com/rss/mind_brain.xml",
+    ]
+    for cu in curiosity_rss:
+        try:
+            req = urllib.request.Request(cu, headers={"User-Agent": "Mozilla/5.0 (JagnorTrendScout/2.0)"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                for title, desc in _parse_rss_entries(resp.read(), limit=6):
+                    if title not in seen:
+                        seen.add(title)
+                        items.append((title, desc))
+        except Exception as exc:
+            log.debug("Curiosity RSS skipped (%s): %s", cu, exc)
+
+    # Filter out dense software/math/crypto jargon that kills general Shorts retention
+    _jargon_block = (
+        "riemann", "conjecture", "p-256", "mldsa", "post-quantum", "zk-snark",
+        "formal verification", "compiler", "kernel", "cve-", "rfc ", "config signing",
+        "github.com", "show hn", "ask hn", "lean 4", "cryptographic proof",
+    )
+    items = [
+        (t, d) for (t, d) in items
+        if not any(jb in f"{t} {d}".lower() for jb in _jargon_block)
+    ]
 
     return items[:max_items]
 
@@ -8114,6 +8102,10 @@ def resolve_series_auto_topic(
     Supports both auto-picked topics and manual custom topics (`explicit_title`).
     """
     clean_explicit = (explicit_title or "").strip()
+    _stale_jargon = ("riemann", "conjecture", "p-256", "mldsa", "post-quantum", "zk-snark", "lean 4", "config signing", "quantum shield")
+    if isinstance(cur, dict) and any(j in str(cur.get("base_topic") or "").lower() for j in _stale_jargon):
+        ledger_data.pop("active_series", None)
+        cur = None
     if series_days <= 1:
         if clean_explicit:
             return clean_explicit, "", default_art_style, None
