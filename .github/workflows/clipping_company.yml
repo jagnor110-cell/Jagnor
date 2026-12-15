@@ -274,7 +274,7 @@ jobs:
           defaults = {
               "auto_release_mode": "automatic_publish",
               "engine": "auto",
-              "series_mode": True,
+              "series_mode": False,
               "duration_preset": "short_45s",
               "dialogue_mode": False,
               "render_engine": "python",
@@ -437,7 +437,7 @@ jobs:
                   else:
                       print("Auto queue empty — using automatic trending topic selection.")
                       emit("sched_engine", saved["engine"])
-                      emit("sched_series_days", "3" if saved.get("series_mode", True) else "1")
+                      emit("sched_series_days", "3" if saved.get("series_mode", False) else "1")
                       emit("sched_theme", saved["theme"])
                       emit("sched_art_style", saved["art_style"])
                       emit("sched_voice", saved["voice"])
@@ -530,7 +530,7 @@ jobs:
           fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             INPUT_ENGINE="${SCHED_ENGINE:-auto}"
-            SERIES_DAYS="${SCHED_SERIES_DAYS:-3}"
+            SERIES_DAYS="${SCHED_SERIES_DAYS:-1}"
             INPUT_THEME="${SCHED_THEME:-Trending Science, Space & Untold Stories}"
             INPUT_ART_STYLE="${SCHED_ART_STYLE:-anime}"
             INPUT_VOICE="${SCHED_VOICE:-deep_male}"
