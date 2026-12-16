@@ -1269,9 +1269,15 @@ def _classify_visual_world(low_ctx: str) -> str:
 def _brief_sentences(fact_brief: str, max_n: int = 5) -> list[str]:
     """Real, relevant sentences from the Verified Fact Brief (Wikipedia / trend text) for no-LLM fallbacks."""
     out: list[str] = []
+    _prompt_leak_markers = (
+        "3-day series", "visual accuracy rule", "visual_prompt", "stock_keywords",
+        "direct continuation", "do not repeat", "deliver the finale", "youtube shorts title",
+        "already covered", "already shown", "headline only",
+    )
     for line in (fact_brief or "").splitlines():
         line = re.sub(r"^(Background:|Wikipedia \([^)]*\):)\s*", "", line.strip(), flags=re.I)
-        if not line or "headline only" in line.lower() or line.lower().startswith("trending"):
+        low_l = line.lower()
+        if not line or low_l.startswith("trending") or any(m in low_l for m in _prompt_leak_markers):
             continue
         for sent in re.split(r"(?<=[.!?])\s+", line):
             sent = re.sub(r"\s*\([^)]{0,80}\)", "", sent).strip()
@@ -1564,6 +1570,36 @@ class RedTeamCriticRobot:
                                 scenes[k]["stock_keywords"] = str(rsc["stock_keywords"])[:40].strip()
                     pkg["script_source"] = "red_team_rewritten"
                     fixes.append("Forced Board rewrite from template to topic-specific script")
+
+        # VISUAL-TO-NARRATION CONNECTION LOCK: Ensure every scene's visual_prompt explicitly anchors to the concrete nouns in its narration
+        _vis_stop = {"this", "that", "with", "from", "into", "your", "they", "them", "have", "what", "when", "where", "which", "about", "there", "their", "would", "could", "should", "actually", "really", "never", "always", "every"}
+        for s_item in scenes:
+            n_txt = str(s_item.get("narration") or "")
+            v_txt = str(s_item.get("visual_prompt") or "")
+            n_nouns = [w for w in re.findall(r"[a-zA-Z]{4,}", n_txt.lower()) if w not in _vis_stop]
+            v_words = set(re.findall(r"[a-zA-Z]{4,}", v_txt.lower()))
+            if n_nouns and len(set(n_nouns) & v_words) < 1:
+                anchor_phrase = " ".join(dict.fromkeys(n_nouns[:4]))
+                s_item["visual_prompt"] = _clean_visual_prompt(f"{v_txt}, directly depicting {anchor_phrase}")
+                fixes.append("Anchored scene visual_prompt to narration subject")
+
+        # HARD KILL-SWITCH: Never render/upload internal prompt leakage or dead no-AI fallback scripts
+        _leak_terms = (
+            "visual_prompt", "stock_keywords", "visual accuracy rule", "3-day series",
+            "deliver the finale", "direct continuation", "do not repeat any visuals",
+            "youtube shorts title", "already covered",
+        )
+        for s_idx, s_item in enumerate(scenes, start=1):
+            n_low = str(s_item.get("narration") or "").lower()
+            hit = next((t for t in _leak_terms if t in n_low), None)
+            if hit:
+                raise RuntimeError(
+                    f"SCRIPT_ABORT [{engine}]: Internal prompt text ('{hit}') leaked into scene {s_idx} narration — halting before render so garbage is never uploaded."
+                )
+        if pkg.get("script_source") not in {"ai", "red_team_rewritten"}:
+            raise RuntimeError(
+                f"SCRIPT_ABORT [{engine}]: All 4 AI Council models failed (script_source={pkg.get('script_source')!r}) — halting cleanly instead of publishing a raw fallback video."
+            )
 
         pkg["red_team_audit"] = {
             "stage": "pre_render_script",
@@ -2578,7 +2614,10 @@ class AICouncil:
             f"Character/Subject Lock: {character_desc or 'Topic-matched consistent visual subject'}\n"
             f"{fact_clause}"
             f"ICP:\n{brain.identity_icp}\n"
-            "Give 5 short scenes with spoken narration (12-16 words each, plain 8th-grade spoken English grounded in real facts, ZERO markdown asterisks/underscores, ZERO academic jargon, ZERO camera directions, ZERO invented numbers), a vivid visual_prompt matching the Art Style (pure scenery/action, NO logos, NO text, NO signs), and a concrete 2-word filmable stock_keywords phrase for each scene (e.g. 'server room', 'bitcoin coin', 'rocket launch').",
+            "Write a tight 5-scene viral story arc (Scene 1: 2-second visual hook; Scene 2: simple mechanism; Scene 3: surprising twist; Scene 4: vivid real-world proof; Scene 5: punchy payoff question). "
+            "For EVERY scene give: narration (10-14 words, plain 8th-grade spoken English grounded in real facts, ZERO markdown asterisks/underscores, ZERO jargon/acronyms, ZERO camera directions), "
+            "visual_prompt (MUST literally depict the EXACT physical object, person, or action spoken in THAT scene's narration, sharing one consistent world/lighting across all 5 scenes — NO logos, NO text, NO signs), "
+            "and stock_keywords (2 concrete filmable nouns from THAT scene).",
         )
         s2 = self.invoke_stage(
             "groq",
@@ -2684,8 +2723,9 @@ class AICouncil:
             "- Only use `timeline_reveal` if the years/milestones are 100% verified.\n"
             "- Otherwise use pure cinematic motion (`cinematic_zoom_in`, `dramatic_pull_back`, `pan_left_to_right`, `pan_right_to_left`, `spotlight_drift`, `pulse_beat_zoom`, `focus_callout`).\n"
             + ("BOARD-DIRECTED SPECIALIST CAST (3 Experts in Sync): Write a sharp, natural back-and-forth between 3 specialists: `host` (Lead Strategist & Anchor who frames the big picture), `guest` (Field Skeptic & Audience Advocate who challenges assumptions and asks the tough question), and `bot` (Chief Data & Tech Analyst who drops the surprising mechanism, verified fact, or twist). Alternate speakers every scene and pick an `emotion` from [explaining, excited, shocked, skeptical, thinking, celebrating] matching their specialist reaction!\n" if dialogue_mode else "")
-            + "For EVERY scene include: action, speaker (host/guest/bot), emotion, narration (12-18 words of plain 8th-grade spoken English grounded in real facts, ZERO markdown asterisks/underscores, ZERO academic jargon, NO camera directions), top_label (<=4 words), "
-            "visual_prompt (pure atmospheric scene/character/environment matching topic & art_style — STRICTLY NO logos, NO signs, NO letters, NO text), "
+            + "Follow a tight 5-beat story arc (Hook -> Mechanism -> Twist -> Proof -> Payoff). "
+            + "For EVERY scene include: action, speaker (host/guest/bot), emotion, narration (10-15 words of plain 8th-grade spoken English grounded in real facts, ZERO markdown asterisks/underscores, ZERO jargon/acronyms, NO camera directions), top_label (<=4 words), "
+            "visual_prompt (MUST literally show the EXACT physical object, place, or action spoken in THAT scene's narration, keeping one consistent visual world across all scenes — STRICTLY NO logos, NO signs, NO letters, NO text), "
             "stock_keywords (2 concrete filmable real-world nouns for THIS scene, e.g. 'server room', 'city night'), stat_text (verified short stat or ''), "
             "quote_title, quote_text, timeline_steps (3 verified short milestone labels), and callout_label.",
         )
@@ -5920,24 +5960,30 @@ def run_ai_faceless_engine(
         if media_kind != "video":
             frames = max(60, int(round(dur * 30)))
 
-            # High-energy Reel camera choreography (punch-in zoom, whip-pan, diagonal drift, kinetic zoom-out)
+            # Pro CapCut-style supersampled camera choreography (2x lanczos eliminates zoompan jitter + smooth ease-out punch-in + vignette)
             motion_mode = (idx - 1) % 5
             if motion_mode == 0:
-                zp_expr = f"zoompan=z='min(1.04+0.26*on/{frames},1.30)':d={frames}:x='iw/2-(iw/zoom/2)+18*sin(on/12)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
+                # Dynamic punch-in zoom with eased settle
+                zp_expr = f"zoompan=z='1.02+0.22*(1-pow(1-min(on/{frames},1),2))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
             elif motion_mode == 1:
-                zp_expr = f"zoompan=z='1.22':d={frames}:x='(iw-iw/zoom)*on/{frames}':y='ih/2-(ih/zoom/2)+14*cos(on/14)':s=1080x1920:fps=30"
+                # Smooth horizontal pan left->right
+                zp_expr = f"zoompan=z='1.18':d={frames}:x='(iw-iw/zoom)*(on/{frames})':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
             elif motion_mode == 2:
-                zp_expr = f"zoompan=z='max(1.28-0.24*on/{frames},1.04)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)+16*sin(on/10)':s=1080x1920:fps=30"
+                # Dramatic reveal pull-out
+                zp_expr = f"zoompan=z='1.24-0.20*(1-pow(1-min(on/{frames},1),2))':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
             elif motion_mode == 3:
-                zp_expr = f"zoompan=z='1.22':d={frames}:x='(iw-iw/zoom)*(1-on/{frames})':y='(ih-ih/zoom)*0.35+(ih-ih/zoom)*0.30*on/{frames}':s=1080x1920:fps=30"
+                # Diagonal cinematic drift right->left & tilt
+                zp_expr = f"zoompan=z='1.18':d={frames}:x='(iw-iw/zoom)*(1-on/{frames})':y='(ih-ih/zoom)*(0.25+0.50*on/{frames})':s=1080x1920:fps=30"
             else:
-                zp_expr = f"zoompan=z='1.10+0.18*on/{frames}+0.025*sin(on/6)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
+                # Slow suspense push-in toward center subject
+                zp_expr = f"zoompan=z='1.06+0.18*(on/{frames})':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30"
 
+            fade_in = "fade=t=in:st=0:d=0.14," if idx > 1 else ""
             run_cmd([
                 "ffmpeg", "-y",
                 "-loop", "1", "-t", f"{dur:.3f}", "-i", str(img_p),
                 "-i", str(wav_p),
-                "-vf", f"scale=1080:1920,{zp_expr},format=yuv420p",
+                "-vf", f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,setsar=1,{zp_expr},eq=contrast=1.06:saturation=1.10,vignette=PI/5,{fade_in}format=yuv420p",
                 "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
                 "-shortest",
@@ -8000,19 +8046,41 @@ def pick_fresh_auto_topic_with_context(theme: str, brain: CompanyBrain, engine: 
         return " | ".join(s for _, s in scored[:2]) if scored else ""
 
     council = AICouncil()
-    if live_trends:
-        trend_bullets = "\n".join(f"- {t}" + (f" ({d[:110]})" if d else "") for t, d in raw_items)
+    viral_curiosity_seeds = [
+        "Why Airplane Windows Have a Tiny Hidden Hole",
+        "Why Your Brain Wakes You Up Before Your Alarm",
+        "Why Roman Concrete Gets Stronger in Seawater",
+        "What Happens One Second Inside a Black Hole",
+        "Why Medieval Castles Built Clockwise Spiral Stairs",
+        "The Deepest Hole Humans Ever Dug on Earth",
+        "Why Octopuses Have Three Hearts and Blue Blood",
+        "Why Astronauts Grow Taller in Outer Space",
+        "How Your Phone Knows You Are Walking",
+        "Why You Cannot Breathe and Swallow Together",
+        "The Secret Reason Ship Windows Are Round",
+        "Why Honey Found in Ancient Tombs Never Spoils",
+        "How Trees Secretly Talk Underground Using Fungi",
+        "Why Lightning Strikes Twice in the Same Place",
+        "Why Sharks Never Stop Moving Even While Sleeping",
+        "The Strange Reason Flamingos Stand on One Leg",
+    ]
+    fresh_seeds = [s for s in viral_curiosity_seeds if s.lower() not in {t.lower() for t in all_previous}]
+    if live_trends and any(k in (theme or "").lower() for k in ("news", "trend", "finance", "business")):
+        trend_bullets = "\n".join(f"- {t}" + (f" ({d[:110]})" if d else "") for t, d in raw_items[:10])
         prompt = (
             f"Engine: {engine} | Theme: {theme}\n"
-            f"Live Trending Headlines Right Now:\n{trend_bullets}\n\n"
-            f"Pick the SINGLE most fascinating, curiosity-driving trending topic above (prefer science, tech, AI, space, money, world events, or viral breakthroughs; avoid sensitive tragedies or politics) "
-            f"and rewrite it as ONE punchy YouTube Shorts title (5-10 words, no quotes, no numbering).\n"
+            f"Live Headlines:\n{trend_bullets}\n\n"
+            f"Pick ONE genuinely mind-blowing, visually concrete story above that a 16-year-old AND a 50-year-old instantly understand "
+            f"(STRICTLY NO sports scores, NO politics, NO software/crypto/math jargon). Rewrite it as ONE punchy curiosity Shorts title (5-9 words, no quotes, no numbering).\n"
             f"Avoid repeating recent titles: {recent_titles}"
         )
     else:
+        seed_sample = "\n".join(f"- {s}" for s in (fresh_seeds or viral_curiosity_seeds)[:8])
         prompt = (
-            f"Engine: {engine} | Theme: {theme}. Give ONE fresh, high-curiosity YouTube Shorts topic "
-            f"(5-10 words, no quotes, no numbering) that viewers haven't seen yet. "
+            f"Engine: {engine} | Theme: {theme}\n"
+            f"High-Retention Visual Curiosity Examples:\n{seed_sample}\n\n"
+            f"Pick ONE from the list above OR invent ONE equally jaw-dropping, 100% real, visually concrete everyday mystery/science/history/psychology fact "
+            f"(5-9 words, plain everyday English, zero tech/math jargon, no quotes, no numbering) that anyone instantly wants to know the answer to.\n"
             f"Avoid repeating recent titles: {recent_titles}"
         )
 
